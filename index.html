@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Lexicon · AI 行业随身词典</title>
+<style>
+:root{font-family:Inter,system-ui,"PingFang SC",sans-serif;color:#182333;background:#f3f5fa;--ink:#182333;--muted:#516079;--blue:#3438bd;--line:#dce2ed;--white:#fff}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}button{min-height:44px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #786ff0;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.wrap{width:min(1152px,calc(100% - 48px));margin:auto}.top{background:white;border-bottom:1px solid var(--line)}.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:850;letter-spacing:-.035em}.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--blue);color:white}.icon{width:20px;height:20px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}nav{display:flex;gap:4px}button{border:0;background:none;color:inherit;border-radius:10px;padding:8px 14px;font-weight:650}nav button{color:var(--muted);white-space:nowrap;font-size:14px}nav button[aria-pressed=true]{background:#eeedff;color:#322eaf}.hero{overflow:hidden;isolation:isolate;position:relative;margin-top:30px;border-radius:26px;background:#191d45;color:white;padding:37px 42px;display:grid;grid-template-columns:minmax(0,1fr) 290px;align-items:center;gap:32px}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 83% 80%,#4943b6 0,transparent 54%),linear-gradient(118deg,#1a1b40,#232859)}.edition{font-size:13px;letter-spacing:.14em;font-weight:800;color:#d0ccff}.hero h1{font-size:clamp(1.9rem,4.5vw,3.3rem);line-height:1.13;letter-spacing:-.045em;margin:10px 0}.hero p{color:#dfe1fa;margin:0;font-size:16px}.progress{border:1px solid #8d8ec899;background:#11163870;padding:18px 20px;border-radius:16px}.progress label{display:flex;justify-content:space-between;gap:12px;font-size:14px}.progress strong{color:#e7e0ff}progress{width:100%;height:9px;margin-top:14px;display:block;appearance:none;border:0;border-radius:20px;overflow:hidden;background:#666b9d}progress::-webkit-progress-bar{background:#666b9d}progress::-webkit-progress-value{background:#c8b8ff;border-radius:20px}progress::-moz-progress-bar{background:#c8b8ff}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;margin:30px 0 54px}.side h2{font-size:15px;margin:0 0 12px}.cats{display:grid;gap:3px}.cats button{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:14px;color:var(--muted);padding-inline:12px}.cats button[aria-pressed=true]{background:#e4e3fb;color:#302ca5}.cats small{font-size:12px;min-width:22px;text-align:right;color:inherit}.search{display:flex;gap:10px;align-items:center;background:white;border:1px solid #abb5c9;border-radius:13px;padding:0 13px;color:var(--muted)}.search:focus-within{border-color:#6258df}.search input{flex:1;width:0;min-height:51px;border:0;background:transparent;outline:none;color:var(--ink)}.search input:focus-visible{outline:none}.search button{padding-inline:8px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:61px;color:var(--muted);font-size:14px}.toolbar input{accent-color:var(--blue);width:17px;height:17px}.toolbar label{display:flex;align-items:center;min-height:44px;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card,.study,.empty{background:white;border:1px solid var(--line);border-radius:16px}.card{padding:18px;display:flex;flex-direction:column;min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:4px}.tag{display:inline-block;border-radius:7px;background:#eeedff;color:#3633a1;padding:5px 8px;font-size:12px;font-weight:750}.tag.pending{background:#fff0cf;color:#784707}.save{padding:0;width:44px;margin:-7px -6px -5px 0;color:#525e77}.save[aria-pressed=true]{color:var(--blue);background:#eeedff}.save[aria-pressed=true] .icon{fill:#b7b1ff}.card h3{font-size:21px;line-height:1.18;letter-spacing:-.02em;margin:11px 0 4px;overflow-wrap:anywhere}.exp{color:var(--muted);font-size:13px;margin:0 0 5px;overflow-wrap:anywhere}.translation{font-size:15px;font-weight:800;margin:0 0 5px}.definition{line-height:1.65;margin:0 0 8px;color:#394861}.examples{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 8px}.foot{margin-top:auto;padding-top:6px}.learn{display:inline-flex;gap:6px;align-items:center;padding-inline:8px;color:#4244ad;font-size:14px}.learn[aria-pressed=true]{color:#176348;background:#e7f6ed}.learn .icon{width:17px;height:17px}.empty{padding:26px;text-align:center;color:var(--muted)}.study{padding:clamp(16px,4vw,34px);text-align:center}.study .row{flex-wrap:wrap;justify-content:center;gap:12px}.study h2{margin-top:0}.study select,.mobile-category{min-height:44px;color:var(--ink);border:1px solid #abb5c9;border-radius:10px;background:white;padding:8px 12px}.study-card{display:grid;align-content:center;justify-items:center;min-height:245px;margin:15px 0;background:#f1efff;border-radius:14px;padding:20px;overflow-wrap:anywhere}.study .mobile-category{margin-bottom:12px}.study-card h3{font-size:clamp(1.4rem,5vw,2rem);margin:12px 0}.study-card p{max-width:520px}.primary{background:var(--blue);color:white}.secondary{background:#eff1f7}.mobile-category{display:none}.status{margin:12px 0;color:#794a13}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}[hidden]{display:none!important}button:hover:not(:disabled){box-shadow:inset 0 0 0 1px #7778bd66}
+@media(max-width:840px){.layout{grid-template-columns:175px minmax(0,1fr);gap:16px}.hero{grid-template-columns:minmax(0,1fr) 215px;padding:28px}.grid{gap:10px}.card{padding:14px}}
+@media(max-width:660px){.wrap{width:calc(100% - 28px)}.top .wrap{min-height:62px}.brand{font-size:16px}.logo{width:32px;height:32px}nav button{padding-inline:9px}nav .icon{display:none}.hero{margin-top:16px;padding:22px;grid-template-columns:1fr;gap:17px;border-radius:20px}.progress{padding:13px}.layout{display:block;margin-top:18px}.side{display:none}.mobile-category{display:block;width:100%;margin-top:10px}.grid{grid-template-columns:1fr}.card{padding:17px}}
+@media(max-width:350px){.top .wrap{flex-wrap:wrap;gap:0}.top nav{width:100%;justify-content:space-between}}
+</style>
+<header class="top"><div class="wrap"><div class="brand"><span class="logo" id="logo"></span>AI Lexicon</div><nav aria-label="页面" id="nav"></nav></div></header>
+<main class="wrap">
+<section class="hero"><div><span class="edition">SALES &amp; MARKETING EDITION</span><h1>AI 行业随身词典</h1><p id="subtitle"></p></div><div class="progress"><label for="progress">学习进度 <strong id="progressText"></strong></label><progress id="progress"></progress></div></section>
+<p class="status" id="storageNotice" role="status" hidden>浏览器禁止本地保存。本次学习记录将在关闭页面后清除。</p>
+<div class="layout">
+<aside class="side"><h2>词汇分类</h2><div class="cats" id="categories" aria-label="词汇分类"></div></aside>
+<div>
+<section id="browse"><div class="search" role="search"><span id="searchIcon"></span><label for="query" class="sr">搜索词汇</label><input type="search" id="query" placeholder="搜索英文、缩写或中文，例如 RAG"><button id="clear" type="button" hidden>清除</button></div>
+<select id="mobileCategory" class="mobile-category" aria-label="词汇分类"></select>
+<div class="toolbar"><span id="resultCount" role="status"></span><label><input type="checkbox" id="unlearned">只看未掌握</label></div>
+<div id="cards" class="grid"></div></section>
+<section id="study" class="study" hidden aria-labelledby="studyTitle"><h2 id="studyTitle">记忆卡</h2><select id="studyCategory" class="mobile-category" aria-label="复习分类"></select><div class="row"><label for="deckMode">复习范围</label><select id="deckMode"><option value="all">全部已确认词汇</option><option value="todo">未掌握</option><option value="saved">已收藏</option></select><button class="secondary" id="shuffle">打乱顺序</button></div><div id="studyContent"></div></section>
+</div></div></main>
+<script>
+const rows = [
+  [
+    0,
+    "LLM",
+    "Large Language Model",
+    "大语言模型",
+    "理解及生成人类语言的核心模型，相当于 AI 的大脑",
+    "GPT、Claude、DeepSeek、Qwen"
+  ],
+  [
+    0,
+    "Reasoning Model",
+    "",
+    "推理模型",
+    "擅长逻辑分析、数学及复杂问题处理的 AI",
+    "DeepSeek R 系列、OpenAI 推理模型"
+  ],
+  [
+    0,
+    "Image Generation",
+    "",
+    "图片生成",
+    "根据文字或参考图片生成图像",
+    "GPT Image、Nano Banana、Seedream"
+  ],
+  [
+    0,
+    "Video Generation",
+    "",
+    "视频生成",
+    "根据文字或图片生成视频",
+    "Veo、Seedance、Kling、Wan"
+  ],
+  [
+    0,
+    "Coding Agent",
+    "",
+    "编程智能体",
+    "编写、修改、测试及检查代码",
+    "Codex、Claude Code、Cursor"
+  ],
+  [
+    0,
+    "Music Generation",
+    "",
+    "音乐生成",
+    "自动生成歌曲、旋律及伴奏",
+    "Suno、Udio"
+  ],
+  [
+    3,
+    "TTS",
+    "Text-to-Speech",
+    "文字转语音",
+    "将文字转换成人类语音",
+    "ElevenLabs、Doubao TTS"
+  ],
+  [
+    3,
+    "STT",
+    "Speech-to-Text",
+    "语音转文字",
+    "将录音或人类讲话转换成文字",
+    "Whisper、Scribe"
+  ],
+  [
+    0,
+    "AI Search Engine",
+    "",
+    "AI 搜索引擎",
+    "搜索、整理及总结网络资料",
+    "Perplexity"
+  ],
+  [
+    0,
+    "AI Agent",
+    "",
+    "AI 智能体",
+    "可以使用工具、执行多步骤任务的 AI",
+    "Manus、Genspark"
+  ],
+  [
+    0,
+    "AI Customer Service",
+    "",
+    "AI 智能客服",
+    "自动回复客户、处理咨询及转接人工",
+    "DahReply、Intercom Fin"
+  ],
+  [
+    2,
+    "Router",
+    "",
+    "路由器／路由模块",
+    "决定信息、请求或任务应该被发送到哪里",
+    ""
+  ],
+  [
+    2,
+    "ACK",
+    "Acknowledgement",
+    "接收确认",
+    "系统确认已经收到某个信息或请求",
+    ""
+  ],
+  [
+    2,
+    "SDK",
+    "Software Development Kit",
+    "软件开发工具包",
+    "提供现成工具，让开发人员更容易将某项功能接入自己的软件",
+    ""
+  ],
+  [
+    2,
+    "API",
+    "Application Programming Interface",
+    "应用程序接口",
+    "让不同软件之间交换数据及调用功能",
+    ""
+  ],
+  [
+    3,
+    "VoIP",
+    "Voice over Internet Protocol",
+    "网络语音通话",
+    "使用互联网拨打电话，而非传统电话线路",
+    ""
+  ],
+  [
+    3,
+    "RTC",
+    "Real-Time Communication",
+    "实时通信",
+    "支持低延迟的实时语音、视频或数据通信",
+    ""
+  ],
+  [
+    3,
+    "WebRTC",
+    "Web Real-Time Communication",
+    "网页实时通信",
+    "让网页及应用程序支持实时语音和视频",
+    ""
+  ],
+  [
+    3,
+    "SIP",
+    "Session Initiation Protocol",
+    "会话发起协议",
+    "用于建立、管理及结束网络通话",
+    ""
+  ],
+  [
+    9,
+    "FDE",
+    "Forward Deployed Engineer",
+    "前线部署工程师",
+    "深入了解客户需求，将 AI 技术应用到客户的实际业务中",
+    ""
+  ],
+  [
+    9,
+    "SE",
+    "Solutions Engineer",
+    "解决方案工程师",
+    "协助销售提供技术方案、产品演示及系统对接",
+    ""
+  ],
+  [
+    9,
+    "SA",
+    "Solutions Architect",
+    "解决方案架构师",
+    "设计整个系统的技术架构",
+    ""
+  ],
+  [
+    9,
+    "PM",
+    "Project Manager",
+    "项目经理",
+    "管理项目进度、资源及交付",
+    ""
+  ],
+  [
+    10,
+    "UAT",
+    "User Acceptance Testing",
+    "用户验收测试",
+    "由客户测试系统是否符合实际需求",
+    ""
+  ],
+  [
+    10,
+    "SOW",
+    "Statement of Work",
+    "项目工作范围协议",
+    "规定项目内容、费用、交付时间及双方责任",
+    ""
+  ],
+  [
+    7,
+    "AI Blasting",
+    "",
+    "AI 批量营销",
+    "利用 AI 辅助生成、个性化及批量发送营销信息",
+    ""
+  ],
+  [
+    7,
+    "WhatsApp Blasting",
+    "",
+    "WhatsApp 群发",
+    "向符合营销条件的客户批量发送信息",
+    ""
+  ],
+  [
+    7,
+    "AI Voice Blasting",
+    "",
+    "AI 批量语音外呼",
+    "通过 AI 自动拨打电话，进行通知或客户回访",
+    ""
+  ],
+  [
+    7,
+    "Lead Generation",
+    "",
+    "潜在客户开发",
+    "寻找可能购买产品的客户",
+    ""
+  ],
+  [
+    7,
+    "Lead Qualification",
+    "",
+    "潜在客户筛选",
+    "判断客户是否有真实购买需求",
+    ""
+  ],
+  [
+    7,
+    "Lead Scoring",
+    "",
+    "潜在客户评分",
+    "根据客户行为及购买意向评分",
+    ""
+  ],
+  [
+    7,
+    "Lead Nurturing",
+    "",
+    "潜在客户培育",
+    "持续跟进客户，提高成交机会",
+    ""
+  ],
+  [
+    7,
+    "Customer Segmentation",
+    "",
+    "客户细分",
+    "根据兴趣、消费习惯等进行客户分类",
+    ""
+  ],
+  [
+    6,
+    "CRM",
+    "Customer Relationship Management",
+    "客户关系管理系统",
+    "集中管理客户资料、销售机会和跟进记录。",
+    ""
+  ],
+  [
+    7,
+    "CTA",
+    "Call to Action",
+    "行动号召",
+    "行动号召，例如立即购买、预约 Demo",
+    ""
+  ],
+  [
+    8,
+    "Ads Attribution",
+    "",
+    "广告归因",
+    "追踪客户来自哪一个广告及营销活动",
+    ""
+  ],
+  [
+    8,
+    "Conversion Rate",
+    "",
+    "转化率",
+    "咨询客户最终完成指定行动的比例",
+    ""
+  ],
+  [
+    1,
+    "RAG",
+    "Retrieval-Augmented Generation",
+    "检索增强生成",
+    "AI 先查询企业资料，再根据资料回答",
+    ""
+  ],
+  [
+    1,
+    "Knowledge Base (KB)",
+    "",
+    "知识库",
+    "储存企业 FAQ、产品及政策资料",
+    ""
+  ],
+  [
+    1,
+    "Prompt",
+    "",
+    "提示词",
+    "给 AI 的指令",
+    ""
+  ],
+  [
+    1,
+    "System Prompt",
+    "",
+    "系统提示词",
+    "规定 AI 的角色、行为及回答规则",
+    ""
+  ],
+  [
+    1,
+    "Token",
+    "",
+    "文本处理单位",
+    "AI 处理文字及计算使用费用的基本单位之一",
+    ""
+  ],
+  [
+    1,
+    "Context Window",
+    "",
+    "上下文窗口",
+    "AI 单次可以处理的信息容量",
+    ""
+  ],
+  [
+    1,
+    "Hallucination",
+    "",
+    "AI 幻觉",
+    "AI 生成不正确或没有事实依据的信息",
+    ""
+  ],
+  [
+    1,
+    "Fine-tuning",
+    "",
+    "模型微调",
+    "使用特定数据进一步训练模型",
+    ""
+  ],
+  [
+    1,
+    "Embedding",
+    "",
+    "向量嵌入",
+    "将文字等资料转换成可供计算和检索的数字表示",
+    ""
+  ],
+  [
+    1,
+    "Vector Database",
+    "",
+    "向量数据库",
+    "储存及检索向量资料",
+    ""
+  ],
+  [
+    1,
+    "OCR",
+    "Optical Character Recognition",
+    "光学字符识别",
+    "从图片中识别文字，例如付款收据",
+    ""
+  ],
+  [
+    2,
+    "Webhook",
+    "",
+    "事件通知接口",
+    "某个事件发生后自动通知另一个系统",
+    ""
+  ],
+  [
+    2,
+    "Function Calling",
+    "",
+    "函数调用",
+    "让 AI 调用外部工具或系统功能",
+    ""
+  ],
+  [
+    4,
+    "Human Handoff",
+    "",
+    "转人工",
+    "将 AI 对话交给真人客服",
+    ""
+  ],
+  [
+    1,
+    "HITL",
+    "Human-in-the-Loop",
+    "人工参与",
+    "在自动化流程中加入人工审核或决策",
+    ""
+  ],
+  [
+    4,
+    "Omnichannel",
+    "",
+    "全渠道整合",
+    "将多个客户沟通渠道整合起来",
+    ""
+  ],
+  [
+    10,
+    "SLA",
+    "Service Level Agreement",
+    "服务水平协议",
+    "约定响应时间、可用性等服务指标。",
+    ""
+  ],
+  [
+    4,
+    "Ticketing",
+    "",
+    "工单管理",
+    "将客户需求变成可分配及追踪的任务",
+    ""
+  ],
+  [
+    2,
+    "Workflow",
+    "",
+    "工作流程",
+    "规定任务执行的步骤",
+    ""
+  ],
+  [
+    1,
+    "Latency",
+    "",
+    "延迟",
+    "从发出请求到收到响应所需的时间",
+    ""
+  ],
+  [
+    1,
+    "Inference",
+    "",
+    "模型推理",
+    "AI 使用已经训练好的模型产生结果",
+    ""
+  ],
+  [
+    2,
+    "MCP",
+    "Model Context Protocol",
+    "模型上下文协议",
+    "连接 AI 与外部工具及数据的标准协议",
+    ""
+  ],
+  [
+    3,
+    "CPaaS",
+    "Communications Platform as a Service",
+    "云端通信平台服务",
+    "通过接口将短信、语音等通信能力接入应用。",
+    ""
+  ],
+  [
+    5,
+    "SaaS",
+    "Software as a Service",
+    "软件即服务",
+    "通过网络提供软件，通常由服务商负责维护。",
+    ""
+  ],
+  [
+    0,
+    "Multimodal Model",
+    "",
+    "多模态模型",
+    "可以处理文字、图像或音频等不同类型的输入。"
+  ],
+  [
+    0,
+    "AI Assistant",
+    "",
+    "AI 助手",
+    "帮助用户完成问答、写作或资料整理等任务。"
+  ],
+  [
+    4,
+    "Chatbot",
+    "",
+    "聊天机器人",
+    "通过对话界面回答问题或引导用户完成操作。"
+  ],
+  [
+    4,
+    "AI Voice Agent",
+    "",
+    "AI 语音智能体",
+    "通过语音理解需求、回复来电者或完成获准的操作。"
+  ],
+  [
+    4,
+    "FAQ",
+    "Frequently Asked Questions",
+    "常见问题",
+    "把重复出现的问题和答案集中整理。"
+  ],
+  [
+    4,
+    "Live Chat",
+    "",
+    "在线聊天",
+    "让访客在网站或应用中与客服在线对话。"
+  ],
+  [
+    5,
+    "ARR",
+    "Annual Recurring Revenue",
+    "年度经常性收入",
+    "按年衡量的经常性收入，例如持续订阅收入。"
+  ],
+  [
+    5,
+    "MRR",
+    "Monthly Recurring Revenue",
+    "月度经常性收入",
+    "按月衡量的经常性收入。"
+  ],
+  [
+    5,
+    "Usage-based Pricing",
+    "",
+    "按量计费",
+    "按请求数、通话时长等使用量收费。"
+  ],
+  [
+    5,
+    "ROI",
+    "Return on Investment",
+    "投资回报率",
+    "衡量投入所带来的净收益相对于投入的比例。"
+  ],
+  [
+    5,
+    "CPQ",
+    "Configure, Price, Quote",
+    "配置、定价与报价",
+    "帮助销售根据产品选项和价格规则生成报价。"
+  ],
+  [
+    6,
+    "ICP",
+    "Ideal Customer Profile",
+    "理想客户画像",
+    "描述最适合产品的目标客户组织。"
+  ],
+  [
+    6,
+    "Discovery Call",
+    "",
+    "需求访谈",
+    "与潜在客户了解业务目标、问题和现有流程。"
+  ],
+  [
+    6,
+    "Demo",
+    "Demonstration",
+    "产品演示",
+    "用具体场景展示产品工作方式。"
+  ],
+  [
+    6,
+    "Sales Pipeline",
+    "",
+    "销售管道",
+    "按阶段追踪正在推进的销售机会。"
+  ],
+  [
+    6,
+    "Solution Selling",
+    "",
+    "解决方案销售",
+    "围绕客户的业务问题设计和介绍方案。"
+  ],
+  [
+    7,
+    "Sales Funnel",
+    "",
+    "销售漏斗",
+    "用不同阶段描述客户从认识产品到购买的过程。"
+  ],
+  [
+    7,
+    "A/B Testing",
+    "",
+    "A/B 测试",
+    "对照比较不同版本，判断哪个版本对目标指标表现更好。"
+  ],
+  [
+    7,
+    "SEO",
+    "Search Engine Optimization",
+    "搜索引擎优化",
+    "改善网站在自然搜索中的可见度。"
+  ],
+  [
+    8,
+    "KPI",
+    "Key Performance Indicator",
+    "关键绩效指标",
+    "用来跟踪目标达成情况的核心指标。"
+  ],
+  [
+    8,
+    "CAC",
+    "Customer Acquisition Cost",
+    "获客成本",
+    "在指定口径下获得一位新客户的平均成本。"
+  ],
+  [
+    8,
+    "LTV",
+    "Lifetime Value",
+    "客户生命周期价值",
+    "估算一位客户在整个关系期间带来的价值。"
+  ],
+  [
+    8,
+    "CSAT",
+    "Customer Satisfaction Score",
+    "客户满意度评分",
+    "通过问卷等方式衡量客户对某次服务的满意程度。"
+  ],
+  [
+    8,
+    "Churn Rate",
+    "",
+    "流失率",
+    "在指定期间内失去的客户或经常性收入所占比例。"
+  ],
+  [
+    9,
+    "CSM",
+    "Customer Success Manager",
+    "客户成功经理",
+    "帮助客户使用产品实现业务目标并持续获得价值。"
+  ],
+  [
+    9,
+    "AE",
+    "Account Executive",
+    "客户经理",
+    "推进销售机会、协调方案讨论并促成签约。"
+  ],
+  [
+    9,
+    "Technical Literacy",
+    "",
+    "技术理解能力",
+    "理解关键技术概念，并能针对实际场景提出问题。"
+  ],
+  [
+    9,
+    "Business Acumen",
+    "",
+    "商业理解能力",
+    "理解业务如何运作，以及哪些因素影响成本、收入和决策。"
+  ],
+  [
+    9,
+    "Value Communication",
+    "",
+    "商业价值表达",
+    "用客户关注的结果解释技术方案带来的价值。"
+  ],
+  [
+    10,
+    "POC",
+    "Proof of Concept",
+    "概念验证",
+    "用小范围实验验证方案的技术可行性。"
+  ],
+  [
+    10,
+    "MVP",
+    "Minimum Viable Product",
+    "最小可行产品",
+    "用具备核心功能的产品版本检验真实用户需求。"
+  ],
+  [
+    10,
+    "Pilot",
+    "",
+    "试点",
+    "在有限范围内运行方案，收集真实业务反馈。"
+  ],
+  [
+    10,
+    "Go-live",
+    "",
+    "正式上线",
+    "让通过准备和验收的系统开始投入实际使用。"
+  ],
+  [
+    10,
+    "Onboarding",
+    "",
+    "导入与上手",
+    "帮助客户完成配置、培训和初次使用。"
+  ],
+  [
+    11,
+    "MACROKIOSK",
+    "",
+    "企业通信解决方案供应商",
+    "原词表将其列为马来西亚企业通信供应商。",
+    "原拼写 Marcokiosk"
+  ],
+  [
+    11,
+    "Chatwoot",
+    "",
+    "客户沟通与客服平台",
+    "集中管理来自网站聊天、邮件等渠道的客户对话。"
+  ],
+  [
+    11,
+    "MOTAC",
+    "Ministry of Tourism, Arts and Culture",
+    "旅游、艺术及文化部",
+    "原词表所指为马来西亚政府部门。"
+  ],
+  [
+    11,
+    "ICA",
+    "",
+    "含义待确认",
+    "缺少会议上下文，暂留原缩写。"
+  ],
+  [
+    11,
+    "TDS",
+    "",
+    "含义待确认",
+    "缺少会议上下文，暂留原缩写。"
+  ],
+  [
+    11,
+    "RIG",
+    "",
+    "含义待确认",
+    "缺少会议上下文，可核对会议记录是否写作 RAG。"
+  ],
+  [
+    11,
+    "MOTAC S-call",
+    "",
+    "含义待确认",
+    "可能是项目或系统名称，需要结合原始资料确认。",
+    "S-call"
+  ]
+];
+
+const categories=['AI 模型与生成','模型与知识库','系统开发与集成','通信与语音','智能客服与运营','商业模式与定价','企业销售','营销与自动化','数据与指标','岗位与工作能力','项目实施与交付','品牌、机构与待确认'];
+const uncertain=new Set(['ICA','TDS','RIG','MOTAC S-call']);
+const terms=rows.map(([category,name,full,zh,description,example=''])=>({category,name,full,zh,description,example,id:name,uncertain:uncertain.has(name)}));
+const byId=new Map(terms.map(term=>[term.id,term]));
+const $=id=>document.getElementById(id);
+const key='ai-lexicon-v1';
+function storageWarning(){$('storageNotice').hidden=false}
+function restore(){
+  try{
+    const data=JSON.parse(localStorage.getItem(key)||'{}')||{};
+    return Object.fromEntries(['saved','learned'].map(field=>[field,new Set(Array.isArray(data[field])?data[field].filter(id=>byId.has(id)&&(field==='saved'||!byId.get(id).uncertain)):[])]));
+  }catch{storageWarning();return {saved:new Set(),learned:new Set()}}
+}
+const records=restore();
+function toggle(field,id){
+  const set=records[field];
+  if(set.has(id))set.delete(id);else set.add(id);
+  try{localStorage.setItem(key,JSON.stringify({saved:[...records.saved],learned:[...records.learned]}))}catch{storageWarning()}
+}
+const paths={
+  book:'<path d="M12 7v14M3 4h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v15h-4a7 7 0 0 0-5 2 7 7 0 0 0-5-2H3z"/>',
+  save:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+  cards:'<rect x="6" y="5" width="15" height="15" rx="2"/><path d="M3 16V5a3 3 0 0 1 3-3h11"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  circle:'<circle cx="12" cy="12" r="8"/>'
+};
+function icon(name){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>'}
+function esc(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function normalize(text){return text.normalize('NFKC').toLowerCase().replace(/[‐‑–—]/g,'-').trim()}
+const searchIndex=new Map(terms.map(t=>[t.id,normalize([t.name,t.full,t.zh,t.description,t.example,categories[t.category]].join(' '))]));
+const views=[['dictionary','词典','book'],['saved','收藏','save'],['study','记忆卡','cards']];
+let view='dictionary',category=-1,deck=[],position=0,revealed=false;
+$('logo').innerHTML=icon('book');
+$('searchIcon').innerHTML=icon('search');
+$('subtitle').textContent=categories.length+' 个分类 · '+terms.length+' 个行业词条';
+$('nav').innerHTML=views.map(([id,label,image])=>'<button data-view="'+id+'">'+icon(image)+' '+label+'</button>').join('');
+$('mobileCategory').innerHTML=['全部分类',...categories].map((name,i)=>'<option value="'+(i-1)+'">'+name+'</option>').join('');
+$('studyCategory').innerHTML=$('mobileCategory').innerHTML;
+function learnButton(t){
+  const learned=records.learned.has(t.id);
+  return '<button class="learn" data-learn="'+esc(t.id)+'" aria-pressed="'+learned+'">'+icon(learned?'check':'circle')+(learned?'已掌握':'标为已掌握')+'</button>';
+}
+function answer(t){return (t.full?'<p class="exp" lang="en">'+esc(t.full)+'</p>':'')+
+  '<p class="translation">'+esc(t.zh)+'</p><p class="definition">'+esc(t.description)+'</p>'+
+  (t.example?'<p class="examples">'+esc(t.example)+'</p>':'')}
+function tag(t){return '<span class="tag'+(t.uncertain?' pending':'')+'">'+(t.uncertain?'待确认':categories[t.category])+'</span>'}
+function card(t){
+  const saved=records.saved.has(t.id);
+  return '<article class="card"><div class="row">'+tag(t)+'<button class="save" data-save="'+esc(t.id)+'" aria-label="收藏 '+esc(t.name)+'" aria-pressed="'+saved+'">'+icon('save')+'</button></div>'+
+    '<h3 lang="en">'+esc(t.name)+'</h3>'+answer(t)+
+    (t.uncertain?'':'<div class="foot">'+learnButton(t)+'</div>')+'</article>';
+}
+function visibleTerms(){
+  const query=normalize($('query').value).split(/\s+/).filter(Boolean);
+  return terms.filter(t=>(view!=='saved'||records.saved.has(t.id))&&(category<0||t.category===category)&&
+    (!$('unlearned').checked||(!t.uncertain&&!records.learned.has(t.id)))&&query.every(word=>searchIndex.get(t.id).includes(word)));
+}
+function render(){
+  const total=terms.length-uncertain.size;
+  $('progress').max=total;
+  $('progress').value=records.learned.size;
+  $('progressText').textContent=records.learned.size+' / '+total;
+  Array.from($('nav').children).forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+  $('browse').hidden=view==='study';
+  $('study').hidden=view!=='study';
+  if(view==='study'){renderStudy();return}
+  $('categories').innerHTML=['全部分类',...categories].map((label,index)=>{
+    const id=index-1;
+    const count=terms.filter(t=>(id===-1||t.category===id)&&(view!=='saved'||records.saved.has(t.id))).length;
+    return '<button data-category="'+id+'" aria-pressed="'+(id===category)+'">'+label+'<small>'+count+'</small></button>';
+  }).join('');
+  $('mobileCategory').value=category;
+  $('clear').hidden=!$('query').value;
+  const visible=visibleTerms();
+  $('resultCount').textContent='找到 '+visible.length+' 个词条';
+  $('cards').innerHTML=visible.length?visible.map(card).join(''):
+    '<div class="empty">'+(view==='saved'&&records.saved.size===0?'收藏词条后，就能在这里查看。':'没有符合条件的词条。试试其他关键词或筛选条件。')+'</div>';
+}
+function startDeck(shuffle=false){
+  const mode=$('deckMode').value;
+  deck=terms.filter(t=>!t.uncertain&&(category<0||t.category===category)&&
+    (mode!=='saved'||records.saved.has(t.id))&&(mode!=='todo'||!records.learned.has(t.id)));
+  if(shuffle)for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  position=0;revealed=false;render();
+}
+function renderStudy(){
+  $('studyCategory').value=category;
+  const t=deck[position];
+  $('shuffle').disabled=deck.length<2;
+  const scope=category<0?'所有分类':categories[category];
+  $('studyContent').innerHTML='<p class="exp">'+scope+(t?' · '+(position+1)+' / '+deck.length:'')+'</p>'+
+    (t?'<div class="study-card" aria-live="polite">'+tag(t)+'<h3 lang="en">'+esc(t.name)+'</h3>'+
+      (revealed?answer(t):'')+'</div><div class="row"><button class="secondary" data-step="-1" '+(position===0?'disabled':'')+'>上一张</button>'+
+      '<button class="primary" id="flip">'+(revealed?'隐藏释义':'显示释义')+'</button>'+
+      '<button class="secondary" data-step="1" '+(position===deck.length-1?'disabled':'')+'>下一张</button></div>'+
+      (revealed?'<div class="foot">'+learnButton(t)+'</div>':''):'<div class="empty">当前范围没有可复习的词条。</div>');
+}
+function setCategory(value){category=+value;if(view==='study')startDeck();else render()}
+$('mobileCategory').addEventListener('change',e=>setCategory(e.target.value));
+$('studyCategory').addEventListener('change',e=>setCategory(e.target.value));
+$('deckMode').addEventListener('change',()=>startDeck());
+$('query').addEventListener('input',render);
+$('unlearned').addEventListener('change',render);
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  const {view:next,category:filter,save,learn,step}=button.dataset;
+  if(next){view=next;if(next==='study')startDeck();else render();return}
+  if(filter!==undefined){setCategory(filter);$('categories').querySelector('[aria-pressed=true]')?.focus();return}
+  if(save||learn){
+    toggle(save?'saved':'learned',save||learn);
+    render();
+    const field=save?'save':'learn';
+    const replacement=[...document.querySelectorAll('[data-'+field+']')].find(b=>b.dataset[field]===(save||learn));
+    (replacement||(view==='study'?$('flip'):$('query')))?.focus();
+    return;
+  }
+  if(button.id==='clear'){$('query').value='';render();$('query').focus()}
+  if(button.id==='shuffle')startDeck(true);
+  if(button.id==='flip'){revealed=!revealed;renderStudy();$('flip').focus()}
+  if(step){position+=Number(step);revealed=false;renderStudy();$('flip').focus()}
+});
+render();
+</script>
+</html>
