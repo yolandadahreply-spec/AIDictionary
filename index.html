@@ -912,7 +912,41 @@ try{lang=localStorage.getItem('ai-lexicon-language')==='en'?'en':'zh'}catch{}
 const tr=(zh,en)=>lang==='en'?en:zh;
 const labels=()=>lang==='en'?categoryEn:categories;
 const uncertain=new Set(['MOTAC S-call']);
-const terms=rows.map(([category,name,full,zh,description,example=''],index)=>({category,name:name==='RIG'?'rig':name,full,zh,description,example,en:content.en[index],id:name,uncertain:uncertain.has(name)}));
+const glossaryTerms=rows.map(([category,name,full,zh,description,example=''],index)=>({category,name:name==='RIG'?'rig':name,full,zh,description,example,en:content.en[index],id:name,uncertain:uncertain.has(name)}));
+const assistantTerms=['dot','Claude Duet','Task','Muse','Grok Bot','小豆','千问 Go!','小微','Handy Bot','灵光 2.0','Cue','Kimi Claw','AutoGLM','Microsoft Copilot Cowork','Comet Assistant','Siri AI','Alexa+','Bixby','Dola','OpenClaw'];
+const serviceTerms=[
+  ['OpenAI API','Responses API'],['Claude API','Messages API'],['Gemini API'],['Grok API'],
+  ['Volcengine Ark'],['Alibaba Cloud Model Studio','DashScope API'],['Kimi API'],['BigModel'],
+  ['Hunyuan 3D API'],['DeepSeek API']
+];
+function comparisonTerm(name,zh,description,en,example='',uncertain=false){
+  return {category:11,id:name,name,full:'',zh,description,en,example,uncertain};
+}
+function localizeVendor(value){
+  const [zh,en=zh]=value.split('|');
+  return [zh,en];
+}
+const assistantEntries=assistantTerms.map((name,i)=>{
+  const row=content.zhModels[i],english=content.enModels[i];
+  return comparisonTerm(name,row[5],row[3],english[3],english[5],name==='Handy Bot');
+});
+const serviceEntries=serviceTerms.flatMap((names,i)=>{
+  const [company,model,service]=content.vendors[i];
+  const [companyZh,companyEn]=localizeVendor(company);
+  const [modelZh,modelEn]=localizeVendor(model);
+  const [serviceZh,serviceEn]=localizeVendor(service);
+  return names.map(name=>comparisonTerm(name,serviceZh,
+    '模型对照中 '+companyZh+' 的服务记录，相关模型为 '+modelZh+'。',
+    'Service listed for '+companyEn+'. Associated models: '+modelEn+'.',serviceEn));
+});
+const aliases=[
+  ['Gemini Spark','Gemini Task 的原名','Google 模型对照表中的历史产品名，现称 Task。','The former name of Task in the Google entry.'],
+  ['Siri','苹果个人助理','Apple 设备上的个人助理品牌，亦见 Siri AI 词条。','Apple’s personal assistant brand. See also Siri AI.'],
+  ['Personal Cowork','待核实名称','源表未核实该说法为官方专名，已确认名称为 Microsoft Copilot Cowork。','The workbook does not verify this as an official name. The documented name is Microsoft Copilot Cowork.'],
+  ['Qwen Personal Agent','待核实名称','源表未核实该说法为官方专名，已确认产品名为千问 Go!。','The workbook does not verify this as an official name. It lists 千问 Go! as the product name.']
+].map(([name,zh,description,en])=>comparisonTerm(name,zh,description,en,'',zh==='待核实名称'));
+const existingIds=new Set(glossaryTerms.map(t=>t.id));
+const terms=[...glossaryTerms,...[...assistantEntries,...serviceEntries,...aliases].filter(t=>!existingIds.has(t.id))];
 const byId=new Map(terms.map(term=>[term.id,term]));
 const $=id=>document.getElementById(id);
 const key='ai-lexicon-v1';
@@ -1008,7 +1042,7 @@ function visibleTerms(){
     (!$('unlearned').checked||(!t.uncertain&&!records.learned.has(t.id)))&&query.every(word=>searchIndex.get(t.id).includes(word)));
 }
 function render(){
-  const total=terms.length-uncertain.size;
+  const total=terms.filter(t=>!t.uncertain).length;
   $('progress').max=total;
   $('progress').value=records.learned.size;
   $('progressText').textContent=records.learned.size+' / '+total;
@@ -1176,7 +1210,7 @@ function termChoices(term){
     : terms.filter(candidate=>candidate.id!==term.id&&!candidate.uncertain).slice(0,3);
   return [term,...candidates].map(t=>choice(t.id,t.description,t.en));
 }
-const glossaryQuestions=terms.map(t=>question(t.id,t.name,termChoices(t)));
+const glossaryQuestions=glossaryTerms.map(t=>question(t.id,t.name,termChoices(t)));
 const assistantQuestions=content.zhModels.map((row,i)=>{
   const options=[i,...related(content.zhModels.map((_,j)=>j),i)].map(j=>
     choice('assistant-'+j,content.zhModels[j][5],content.enModels[j][5]));
@@ -1223,46 +1257,56 @@ function renderExam(){
   if(!exam||exam.index===exam.questions.length){
     const intro=exam?tr('得分 '+exam.score+' / '+exam.questions.length,'Score '+exam.score+' / '+exam.questions.length):
       tr('词汇、模型与 API、情境题。每题先选答案，再提交。','Terminology, models, APIs, and scenarios. Select an answer, then submit it.');
-    $('examContent').innerHTML='<p role="status">'+intro+'</p><div class="exam-actions"><button class="primary" data-exam="short">'+tr('10 题快考','10-question quiz')+'</button><button class="secondary" data-exam="all">'+tr('全部 '+questionBank.length+' 题','All '+questionBank.length+' questions')+'</button></div>';
+    $('examContent').innerHTML='<p role="status">'+intro+'</p><div class="exam-actions"><button class="primary" data-exam="short">'+tr('10 题快考','10-question quiz')+'</button><button class="secondary" data-exam="all">'+tr('全部 '+questionBank.length+' 题','All '+questionBank.length+' questions')+'</button>'+(exam?'<button class="secondary" data-exam="previous">'+tr('上一题','Previous question')+'</button>':'')+'</div>';
     return;
   }
   const q=exam.questions[exam.index];
-  const wrong=exam.submitted&&q.options[exam.selected].id!==q.id;
+  const answer=exam.answers[exam.index];
+  const wrong=answer.submitted&&q.options[answer.selected].id!==q.id;
   const correctIndex=q.options.findIndex(option=>option.id===q.id);
   const answers=q.options.map((option,i)=>{
-    const checked=exam.selected===i;
+    const checked=answer.selected===i;
     const css=wrong?(i===correctIndex?' is-correct':checked?' is-wrong':''):'';
-    return '<label class="exam-option'+css+'"><input type="radio" name="exam-answer" value="'+i+'" '+(checked?'checked ':'')+(exam.submitted?'disabled':'')+'><b>'+letters[i]+'</b><span>'+esc(tr(option.zh,option.en))+'</span></label>';
+    return '<label class="exam-option'+css+'"><input type="radio" name="exam-answer" value="'+i+'" '+(checked?'checked ':'')+(answer.submitted?'disabled':'')+'><b>'+letters[i]+'</b><span>'+esc(tr(option.zh,option.en))+'</span></label>';
   }).join('');
   const feedback=wrong?tr('正确答案是 ','The correct answer is ')+letters[correctIndex]+' · '+tr(q.options[correctIndex].zh,q.options[correctIndex].en):tr('回答正确。','Correct.');
   $('examContent').innerHTML='<p class="exp">'+tr('第 '+(exam.index+1)+' / '+exam.questions.length+' 题','Question '+(exam.index+1)+' / '+exam.questions.length)+'</p>'+
     '<h3 tabindex="-1" id="questionTerm">'+esc(Array.isArray(q.prompt)?tr(...q.prompt):q.prompt)+'</h3>'+
     '<fieldset class="exam-list"><legend>'+tr('选择最准确的选项','Choose the most precise option')+'</legend>'+answers+'</fieldset>'+
-    (exam.submitted?'<p class="exam-feedback" role="status">'+esc(feedback)+'</p><button class="primary" data-exam="next">'+
-      (exam.index+1===exam.questions.length?tr('查看成绩','View score'):tr('下一题','Next question'))+'</button>':
-      '<button class="primary" id="examSubmit" data-exam="submit" '+(exam.selected===null?'disabled':'')+'>'+tr('提交答案','Submit answer')+'</button>');
+    (answer.submitted?'<p class="exam-feedback" role="status">'+esc(feedback)+'</p>':'')+
+    '<div class="exam-actions"><button class="secondary" data-exam="previous" '+(exam.index===0?'disabled':'')+'>'+tr('上一题','Previous question')+'</button>'+
+    (answer.submitted?'':'<button class="primary" id="examSubmit" data-exam="submit" '+(answer.selected===null?'disabled':'')+'>'+tr('提交答案','Submit answer')+'</button>')+
+    '<button class="secondary" data-exam="next" '+(answer.submitted?'':'disabled')+'>'+
+    (exam.index+1===exam.questions.length?tr('查看成绩','View score'):tr('下一题','Next question'))+'</button></div>';
 }
 $('examContent').addEventListener('change',event=>{
-  if(event.target.name!=='exam-answer'||exam?.submitted)return;
-  exam.selected=Number(event.target.value);
+  const answer=exam?.answers[exam.index];
+  if(event.target.name!=='exam-answer'||!answer||answer.submitted)return;
+  answer.selected=Number(event.target.value);
   $('examSubmit').disabled=false;
 });
 function handleExam(action){
   let focus;
+  const answer=exam?.answers[exam.index];
   if(action==='short'||action==='all'){
     const round=shuffled(questionBank).slice(0,action==='short'?10:questionBank.length);
-    exam={questions:round.map(q=>({...q,options:shuffled(q.options)})),index:0,selected:null,submitted:false,score:0};
+    exam={
+      questions:round.map(q=>({...q,options:shuffled(q.options)})),
+      answers:round.map(()=>({selected:null,submitted:false})),
+      index:0,score:0
+    };
     focus='#questionTerm';
-  }else if(action==='submit'&&exam&&exam.selected!==null&&!exam.submitted){
+  }else if(action==='submit'&&answer&&answer.selected!==null&&!answer.submitted){
     const q=exam.questions[exam.index];
-    exam.submitted=true;
-    if(q.options[exam.selected].id===q.id)exam.score++;
+    answer.submitted=true;
+    if(q.options[answer.selected].id===q.id)exam.score++;
     focus='[data-exam="next"]';
-  }else if(action==='next'&&exam?.submitted){
+  }else if(action==='previous'&&exam?.index>0){
+    exam.index--;
+    focus='#questionTerm';
+  }else if(action==='next'&&answer?.submitted){
     exam.index++;
-    exam.selected=null;
-    exam.submitted=false;
-    focus=exam.index===exam.questions.length?'[data-exam="short"]':'#questionTerm';
+    focus=exam.index===exam.questions.length?'[data-exam="previous"]':'#questionTerm';
   }else return;
   renderExam();
   document.querySelector(focus)?.focus();
