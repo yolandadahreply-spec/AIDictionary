@@ -10,7 +10,7 @@
 @media(max-width:350px){.top .wrap{flex-wrap:wrap;gap:0}.top nav{width:100%;justify-content:space-between}}
 .top .wrap{justify-content:flex-start}.top nav{margin-right:auto}.top #language{flex:none;display:flex;gap:2px;padding:2px;border:1px solid #c6cce1;border-radius:12px;background:#f3f4fb}.top #language button{font-size:14px;padding:6px 10px;line-height:1.2;background:transparent;color:var(--muted)}.top #language button[aria-pressed=true]{background:var(--blue);color:white}#requested{margin-bottom:12px;color:var(--blue)}#requested[aria-pressed=true]{background:#e4e3fb}#models h2{margin:0 0 8px}#modelIntro{color:var(--muted);line-height:1.6}.model-scroll{overflow:auto;border:1px solid var(--line);border-radius:14px;background:white}.model-table{border-collapse:collapse;min-width:1050px;width:100%}.model-table th,.model-table td{text-align:left;vertical-align:top;padding:13px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}.model-table th{background:#eeedff;color:#33319a}.model-table tbody tr:nth-child(even){background:#fafaff}.model-table td:nth-child(4),.model-table td:nth-child(5),.model-table td:nth-child(7){min-width:150px}.model-table a,.model-detail a{color:var(--blue)}.model-mobile{display:none}.models-active{grid-template-columns:minmax(0,1fr)}.models-active .side{display:none}@media(max-width:660px){.top .wrap{flex-wrap:wrap;gap:4px;padding-top:8px}.top nav{order:3;flex:1 0 100%;justify-content:space-between;margin:0}.top #language{margin-left:auto}.model-scroll{display:none}.model-mobile{display:grid;gap:10px}.model-detail{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 15px}.model-detail summary{cursor:pointer;font-weight:750;min-height:34px;padding-top:6px}.model-detail dt{font-weight:700;margin-top:9px}.model-detail dd{margin:2px 0 0;color:var(--muted)}}
 .vendor-title{margin-top:25px!important}.vendor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.vendor-grid dt{font-weight:750}.vendor-grid dd{margin:3px 0 10px;color:var(--muted)}.vendor-grid a{color:var(--blue)}.exam{max-width:760px;margin:auto;text-align:left}.exam .exam-actions{display:flex;gap:8px;flex-wrap:wrap}.exam-list{display:grid;gap:9px;margin:16px 0}.exam-option{display:flex;align-items:flex-start;gap:10px;text-align:left;border:1px solid var(--line);padding:12px;background:#f7f7ff;font-weight:500}.exam-option b{min-width:22px;color:var(--blue)}.exam-option.is-correct{background:#e5f5ec;border-color:#4a9972;opacity:1}.exam-option.is-wrong{background:#faeaea;border-color:#b86767;opacity:1}.exam-feedback{margin:12px 0}.exam h3{overflow-wrap:anywhere}@media(max-width:660px){.top nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.top nav button{white-space:normal;padding-inline:5px}}
-.exam-list{border:0;padding:0;min-width:0}.exam-list legend{margin-bottom:8px}.exam-option{border-radius:10px;cursor:pointer}.exam-option:has(input:checked){outline:2px solid var(--blue);outline-offset:-2px}.exam-option input{accent-color:var(--blue);margin:3px 0 0;flex:none}.exam-option:focus-within{outline:2px solid var(--blue)}.exam-option.is-correct{outline-color:#4a9972}.exam-option.is-wrong{outline-color:#b86767}</style>
+.exam-list{border:0;padding:0;min-width:0}.exam-list legend{margin-bottom:8px}.exam-option{border-radius:10px;cursor:pointer}.exam-option:has(input:checked){outline:2px solid var(--blue);outline-offset:-2px}.exam-option input{accent-color:var(--blue);margin:3px 0 0;flex:none}.exam-option:focus-within{outline:2px solid var(--blue)}.exam-option.is-correct{outline-color:#4a9972}.exam-option.is-wrong{outline-color:#b86767}#returnExam{margin:0 0 12px 8px;color:var(--blue)}</style>
 <header class="top"><div class="wrap"><nav aria-label="页面" id="nav"></nav><div id="language" role="group" aria-label="语言 / Language"><button type="button" data-language="zh" lang="zh-Hans">中文</button><button type="button" data-language="en" lang="en">English</button></div></div></header>
 <main class="wrap">
 <section class="hero"><div><span class="edition">SALES &amp; MARKETING EDITION</span><h1 id="title">AI入门随身学习</h1><p id="subtitle"></p></div><div class="progress"><label for="progress"><span id="progressLabel">学习进度</span> <strong id="progressText"></strong></label><progress id="progress"></progress></div></section>
@@ -21,7 +21,7 @@
 <section id="browse"><div class="search" role="search"><span id="searchIcon"></span><label for="query" class="sr" id="searchLabel">搜索词汇</label><input type="search" id="query" placeholder="搜索英文、缩写或中文，例如 RAG"><button id="clear" type="button" hidden>清除</button></div>
 <select id="mobileCategory" class="mobile-category" aria-label="词汇分类"></select>
 <div class="toolbar"><span id="resultCount" role="status"></span><label><input type="checkbox" id="unlearned"><span id="unlearnedLabel">只看未掌握</span></label></div>
-<button id="requested" class="secondary" aria-pressed="false"></button><div id="cards" class="grid"></div></section>
+<button id="requested" class="secondary" aria-pressed="false"></button><button id="returnExam" class="secondary" type="button" hidden></button><div id="cards" class="grid"></div></section>
 <section id="study" class="study" hidden aria-labelledby="studyTitle"><h2 id="studyTitle">记忆卡</h2><div class="row"><label for="deckMode" id="deckLabel">复习范围</label><select id="deckMode"><option value="all">全部已确认词汇</option><option value="todo">未掌握</option><option value="saved">已收藏</option></select><button class="secondary" id="shuffle">打乱顺序</button></div><div id="studyContent"></div></section>
 <section id="models" hidden aria-labelledby="modelTitle"><h2 id="modelTitle"></h2><p id="modelIntro"></p><div id="modelGrid"></div></section><section id="exam" class="study exam" hidden aria-labelledby="examTitle"><h2 id="examTitle"></h2><div id="examContent"></div></section></div></div></main>
 <script>
@@ -976,6 +976,7 @@ function esc(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<'
 function normalize(text){return text.normalize('NFKC').toLowerCase().replace(/[‐‑–—]/g,'-').trim()}
 const searchIndex=new Map(terms.map(t=>[t.id,normalize([t.name,t.full,t.zh,t.description,t.example,t.en,categories[t.category],categoryEn[t.category]].join(' '))]));
 const views=[['dictionary','词典','Dictionary','book'],['saved','收藏','Saved','save'],['study','记忆卡','Flashcards','cards'],['models','模型对照','AI Comparison','cards'],['exam','考试','Exam','check']];
+let examReference=false;
 let view='dictionary',category=-1,deck=[],position=0,revealed=false;
 $('searchIcon').innerHTML=icon('search');
 function updateLanguage(){
@@ -993,6 +994,7 @@ function updateLanguage(){
     shuffle:['打乱顺序','Shuffle'],
     modelTitle:['个人 AI 助理名称对照','Personal AI Assistant Comparison'],
     examTitle:['术语考试','Terminology Exam'],
+    returnExam:['返回原题','Back to question'],
     modelIntro:['来自附件的 20 条产品与助理名称记录，原表核对日期为 2026-12-03。品牌联想为原表分析，未核实的名称保留原标注。','20 product and assistant entries from the supplied workbook, dated 3 December 2026. Brand associations are the workbook’s interpretation. Unverified names retain their labels.'],
     storageNotice:['浏览器禁止本地保存。本次学习记录将在关闭页面后清除。','Local storage is unavailable. Your progress will clear when you close the page.']
   };
@@ -1049,6 +1051,7 @@ function render(){
   Array.from($('nav').children).forEach(b=>{
     b.setAttribute('aria-pressed',b.dataset.view===view);
   });
+  $('returnExam').hidden=!examReference||view!=='dictionary';
   $('browse').hidden=!['dictionary','saved'].includes(view);
   $('study').hidden=view!=='study';
   $('models').hidden=view!=='models';
@@ -1110,7 +1113,8 @@ document.addEventListener('click',e=>{
     render();return;
   }
   if(button.dataset.exam){handleExam(button.dataset.exam);return}
-  if(next){view=next;if(next==='study')startDeck();else render();return}
+  if(button.id==='returnExam'){examReference=false;view='exam';render();$('questionTerm')?.focus();return}
+  if(next){if(next==='exam')examReference=false;view=next;if(next==='study')startDeck();else render();return}
   if(filter!==undefined){setCategory(filter);$('categories').querySelector('[aria-pressed=true]')?.focus();return}
   if(save||learn){
     toggle(save?'saved':'learned',save||learn);
@@ -1253,6 +1257,11 @@ const questionBank=[...glossaryQuestions,...assistantQuestions,...vendorQuestion
 
 let exam=null;
 const letters=['A','B','C','D'];
+function examGlossaryTerm(id){
+  if(id.startsWith('assistant-'))return byId.get(assistantTerms[Number(id.slice(10))]);
+  if(id.startsWith('vendor-'))return byId.get(serviceTerms[Number(id.slice(7))]?.[0]);
+  return byId.get(id);
+}
 function renderExam(){
   if(!exam||exam.index===exam.questions.length){
     const intro=exam?tr('得分 '+exam.score+' / '+exam.questions.length,'Score '+exam.score+' / '+exam.questions.length):
@@ -1274,7 +1283,9 @@ function renderExam(){
     '<h3 tabindex="-1" id="questionTerm">'+esc(Array.isArray(q.prompt)?tr(...q.prompt):q.prompt)+'</h3>'+
     '<fieldset class="exam-list"><legend>'+tr('选择最准确的选项','Choose the most precise option')+'</legend>'+answers+'</fieldset>'+
     (answer.submitted?'<p class="exam-feedback" role="status">'+esc(feedback)+'</p>':'')+
-    '<div class="exam-actions"><button class="secondary" data-exam="previous" '+(exam.index===0?'disabled':'')+'>'+tr('上一题','Previous question')+'</button>'+
+    '<div class="exam-actions">'+(wrong&&examGlossaryTerm(q.id)?
+      '<button class="secondary" data-exam="lookup">'+tr('查看词典释义','Look up in dictionary')+'</button>':'')+
+    '<button class="secondary" data-exam="previous" '+(exam.index===0?'disabled':'')+'>'+tr('上一题','Previous question')+'</button>'+
     (answer.submitted?'':'<button class="primary" id="examSubmit" data-exam="submit" '+(answer.selected===null?'disabled':'')+'>'+tr('提交答案','Submit answer')+'</button>')+
     '<button class="secondary" data-exam="next" '+(answer.submitted?'':'disabled')+'>'+
     (exam.index+1===exam.questions.length?tr('查看成绩','View score'):tr('下一题','Next question'))+'</button></div>';
@@ -1288,6 +1299,22 @@ $('examContent').addEventListener('change',event=>{
 function handleExam(action){
   let focus;
   const answer=exam?.answers[exam.index];
+  if(action==='lookup'&&answer?.submitted){
+    const q=exam.questions[exam.index];
+    const term=examGlossaryTerm(q.id);
+    if(!term||q.options[answer.selected].id===q.id)return;
+    examReference=true;
+    view='dictionary';
+    category=-1;
+    focused=false;
+    $('unlearned').checked=false;
+    $('query').value=term.name;
+    render();
+    const title=[...$('cards').querySelectorAll('h3')].find(heading=>heading.textContent===term.name);
+    if(title){title.tabIndex=-1;title.focus()}
+    else $('query').focus();
+    return;
+  }
   if(action==='short'||action==='all'){
     const round=shuffled(questionBank).slice(0,action==='short'?10:questionBank.length);
     exam={
