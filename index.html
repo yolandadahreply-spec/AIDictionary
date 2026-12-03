@@ -8,20 +8,22 @@
 @media(max-width:840px){.layout{grid-template-columns:175px minmax(0,1fr);gap:16px}.hero{grid-template-columns:minmax(0,1fr) 215px;padding:28px}.grid{gap:10px}.card{padding:14px}}
 @media(max-width:660px){.wrap{width:calc(100% - 28px)}.top .wrap{min-height:62px}.brand{font-size:16px}.logo{width:32px;height:32px}nav button{padding-inline:9px}nav .icon{display:none}.hero{margin-top:16px;padding:22px;grid-template-columns:1fr;gap:17px;border-radius:20px}.progress{padding:13px}.layout{display:block;margin-top:18px}.side{display:none}.mobile-category{display:block;width:100%;margin-top:10px}.grid{grid-template-columns:1fr}.card{padding:17px}}
 @media(max-width:350px){.top .wrap{flex-wrap:wrap;gap:0}.top nav{width:100%;justify-content:space-between}}
+.top .wrap{justify-content:flex-start}.top nav{margin-left:auto}.top #language{flex:none;display:flex;gap:2px;padding:2px;border:1px solid #c6cce1;border-radius:12px;background:#f3f4fb}.top #language button{font-size:14px;padding:6px 10px;line-height:1.2;background:transparent;color:var(--muted)}.top #language button[aria-pressed=true]{background:var(--blue);color:white}#requested{margin-bottom:12px;color:var(--blue)}#requested[aria-pressed=true]{background:#e4e3fb}#models h2{margin:0 0 8px}#modelIntro{color:var(--muted);line-height:1.6}.model-scroll{overflow:auto;border:1px solid var(--line);border-radius:14px;background:white}.model-table{border-collapse:collapse;min-width:1050px;width:100%}.model-table th,.model-table td{text-align:left;vertical-align:top;padding:13px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}.model-table th{background:#eeedff;color:#33319a}.model-table tbody tr:nth-child(even){background:#fafaff}.model-table td:nth-child(4),.model-table td:nth-child(5),.model-table td:nth-child(7){min-width:150px}.model-table a,.model-detail a{color:var(--blue)}.model-mobile{display:none}.models-active{grid-template-columns:minmax(0,1fr)}.models-active .side{display:none}@media(max-width:660px){.top .wrap{flex-wrap:wrap;gap:4px;padding-top:8px}.top nav{order:3;flex:1 0 100%;justify-content:space-between;margin:0}.top #language{margin-left:auto}.model-scroll{display:none}.model-mobile{display:grid;gap:10px}.model-detail{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 15px}.model-detail summary{cursor:pointer;font-weight:750;min-height:34px;padding-top:6px}.model-detail dt{font-weight:700;margin-top:9px}.model-detail dd{margin:2px 0 0;color:var(--muted)}}
+.vendor-title{margin-top:25px!important}.vendor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.vendor-grid dt{font-weight:750}.vendor-grid dd{margin:3px 0 10px;color:var(--muted)}.vendor-grid a{color:var(--blue)}.exam{max-width:760px;margin:auto;text-align:left}.exam .exam-actions{display:flex;gap:8px;flex-wrap:wrap}.exam-list{display:grid;gap:9px;margin:16px 0}.exam-option{display:flex;align-items:flex-start;gap:10px;text-align:left;border:1px solid var(--line);padding:12px;background:#f7f7ff;font-weight:500}.exam-option b{min-width:22px;color:var(--blue)}.exam-option.is-correct{background:#e5f5ec;border-color:#4a9972;opacity:1}.exam-option.is-wrong{background:#faeaea;border-color:#b86767;opacity:1}.exam-feedback{margin:12px 0}.exam h3{overflow-wrap:anywhere}@media(max-width:660px){.top nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.top nav button{white-space:normal;padding-inline:5px}}
 </style>
-<header class="top"><div class="wrap"><div class="brand"><span class="logo" id="logo"></span>AI Lexicon</div><nav aria-label="页面" id="nav"></nav></div></header>
+<header class="top"><div class="wrap"><div class="brand"><span class="logo" id="logo"></span>AI Lexicon</div><nav aria-label="页面" id="nav"></nav><div id="language" role="group" aria-label="语言 / Language"><button type="button" data-language="zh" lang="zh-Hans">中文</button><button type="button" data-language="en" lang="en">English</button></div></div></header>
 <main class="wrap">
-<section class="hero"><div><span class="edition">SALES &amp; MARKETING EDITION</span><h1>AI 行业随身词典</h1><p id="subtitle"></p></div><div class="progress"><label for="progress">学习进度 <strong id="progressText"></strong></label><progress id="progress"></progress></div></section>
+<section class="hero"><div><span class="edition">SALES &amp; MARKETING EDITION</span><h1 id="title">AI 行业随身词典</h1><p id="subtitle"></p></div><div class="progress"><label for="progress"><span id="progressLabel">学习进度</span> <strong id="progressText"></strong></label><progress id="progress"></progress></div></section>
 <p class="status" id="storageNotice" role="status" hidden>浏览器禁止本地保存。本次学习记录将在关闭页面后清除。</p>
 <div class="layout">
-<aside class="side"><h2>词汇分类</h2><div class="cats" id="categories" aria-label="词汇分类"></div></aside>
+<aside class="side"><h2 id="categoryLabel">词汇分类</h2><div class="cats" id="categories" aria-label="词汇分类"></div></aside>
 <div>
-<section id="browse"><div class="search" role="search"><span id="searchIcon"></span><label for="query" class="sr">搜索词汇</label><input type="search" id="query" placeholder="搜索英文、缩写或中文，例如 RAG"><button id="clear" type="button" hidden>清除</button></div>
+<section id="browse"><div class="search" role="search"><span id="searchIcon"></span><label for="query" class="sr" id="searchLabel">搜索词汇</label><input type="search" id="query" placeholder="搜索英文、缩写或中文，例如 RAG"><button id="clear" type="button" hidden>清除</button></div>
 <select id="mobileCategory" class="mobile-category" aria-label="词汇分类"></select>
-<div class="toolbar"><span id="resultCount" role="status"></span><label><input type="checkbox" id="unlearned">只看未掌握</label></div>
-<div id="cards" class="grid"></div></section>
-<section id="study" class="study" hidden aria-labelledby="studyTitle"><h2 id="studyTitle">记忆卡</h2><select id="studyCategory" class="mobile-category" aria-label="复习分类"></select><div class="row"><label for="deckMode">复习范围</label><select id="deckMode"><option value="all">全部已确认词汇</option><option value="todo">未掌握</option><option value="saved">已收藏</option></select><button class="secondary" id="shuffle">打乱顺序</button></div><div id="studyContent"></div></section>
-</div></div></main>
+<div class="toolbar"><span id="resultCount" role="status"></span><label><input type="checkbox" id="unlearned"><span id="unlearnedLabel">只看未掌握</span></label></div>
+<button id="requested" class="secondary" aria-pressed="false"></button><div id="cards" class="grid"></div></section>
+<section id="study" class="study" hidden aria-labelledby="studyTitle"><h2 id="studyTitle">记忆卡</h2><select id="studyCategory" class="mobile-category" aria-label="复习分类"></select><div class="row"><label for="deckMode" id="deckLabel">复习范围</label><select id="deckMode"><option value="all">全部已确认词汇</option><option value="todo">未掌握</option><option value="saved">已收藏</option></select><button class="secondary" id="shuffle">打乱顺序</button></div><div id="studyContent"></div></section>
+<section id="models" hidden aria-labelledby="modelTitle"><h2 id="modelTitle"></h2><p id="modelIntro"></p><div id="modelGrid"></div></section><section id="exam" class="study exam" hidden aria-labelledby="examTitle"><h2 id="examTitle"></h2><div id="examContent"></div></section></div></div></main>
 <script>
 const rows = [
   [
@@ -769,29 +771,29 @@ const rows = [
     11,
     "MOTAC",
     "Ministry of Tourism, Arts and Culture",
-    "旅游、艺术及文化部",
-    "原词表所指为马来西亚政府部门。"
+    "马来西亚旅游、艺术及文化部",
+    "马来西亚政府部门。马来文名称为 Kementerian Pelancongan, Seni dan Budaya。"
   ],
   [
-    11,
+    4,
     "ICA",
-    "",
-    "含义待确认",
-    "缺少会议上下文，暂留原缩写。"
+    "Intelligent Care Assistant",
+    "智能照护助手",
+    "协助处理照护相关任务的智能助手，具体职责取决于项目。"
   ],
   [
     11,
     "TDS",
-    "",
-    "含义待确认",
-    "缺少会议上下文，暂留原缩写。"
+    "Tencent Device-oriented Service",
+    "腾讯端服务",
+    "由腾讯大前端技术委员会发起的技术产品联盟，覆盖跨平台开发、应用发布和监控诊断。"
   ],
   [
-    11,
+    9,
     "RIG",
     "",
-    "含义待确认",
-    "缺少会议上下文，可核对会议记录是否写作 RAG。"
+    "专用硬件配置",
+    "为某个用途组装的一套硬件和外设，例如游戏主机、挖矿设备或高性能计算工作站。"
   ],
   [
     11,
@@ -800,12 +802,117 @@ const rows = [
     "含义待确认",
     "可能是项目或系统名称，需要结合原始资料确认。",
     "S-call"
+  ],
+  [
+    2,
+    "Cross-platform Development",
+    "",
+    "跨平台开发",
+    "用共享的代码或工具为多个平台开发应用。"
+  ],
+  [
+    10,
+    "Release Management",
+    "",
+    "发布管理",
+    "规划、交付和跟踪应用版本与升级。"
+  ],
+  [
+    2,
+    "BFF",
+    "Backend for Frontend",
+    "面向前端的后端",
+    "为特定客户端提供专门的后端服务，按其需求汇总或重组数据。"
+  ],
+  [
+    2,
+    "Hydration",
+    "",
+    "水合／激活",
+    "浏览器把交互行为绑定到服务器已经生成的页面上。"
+  ],
+  [
+    8,
+    "Core Web Vitals",
+    "",
+    "核心网页指标",
+    "Google 的网页体验指标组合，包括 LCP、INP 和 CLS。"
+  ],
+  [
+    8,
+    "LCP",
+    "Largest Contentful Paint",
+    "最大内容绘制",
+    "衡量视口中最大一块可见内容呈现所需的时间。"
+  ],
+  [
+    8,
+    "INP",
+    "Interaction to Next Paint",
+    "交互到下一次绘制",
+    "根据用户交互到画面更新的延迟衡量页面响应性。"
+  ],
+  [
+    8,
+    "CLS",
+    "Cumulative Layout Shift",
+    "累积布局偏移",
+    "衡量网页内容意外移动造成的视觉不稳定。"
+  ],
+  [
+    2,
+    "HIG",
+    "Human Interface Guidelines",
+    "人机界面指南",
+    "Apple 关于应用布局、交互与系统组件的设计指南。"
+  ],
+  [
+    0,
+    "GPT",
+    "Generative Pre-trained Transformer",
+    "生成式预训练 Transformer",
+    "OpenAI 使用的模型系列名称。"
+  ],
+  [
+    2,
+    "Responses API",
+    "",
+    "响应接口",
+    "OpenAI API 中用于生成模型响应的接口。"
+  ],
+  [
+    2,
+    "Messages API",
+    "",
+    "消息接口",
+    "Claude API 中以消息为输入来调用模型的接口。"
+  ],
+  [
+    2,
+    "DashScope API",
+    "",
+    "DashScope 接口",
+    "阿里云 Model Studio 提供的模型调用接口，可用于访问 Qwen 模型。"
+  ],
+  [
+    11,
+    "Volcengine Ark",
+    "",
+    "火山方舟",
+    "火山引擎提供的模型服务平台，可通过 API 使用豆包大模型。"
   ]
 ];
 
+const content={"en": ["A model trained to understand and generate human language.", "A model designed for logic, mathematics and other complex problems.", "Creates images from text or reference images.", "Creates video from text or images.", "Writes, edits, tests and reviews code.", "Generates songs, melodies or backing tracks.", "Converts written text into spoken audio.", "Transcribes speech or recordings into text.", "Searches and summarizes information from the web.", "Uses tools to carry out tasks across multiple steps.", "Answers customer questions and routes conversations to people when needed.", "Directs a request, message or task to the appropriate model, workflow or team.", "Confirms receipt of a message or request. Completion and read status are separate signals.", "Provides tools and libraries developers can use to integrate a service or build an application.", "Lets software systems exchange data or invoke features.", "Carries voice calls over the internet.", "Supports low-latency exchange of audio, video or data.", "Enables real-time audio, video and data communication in browsers and applications.", "A signaling protocol for setting up, managing and ending network calls.", "Works with customers to understand their needs and deploy technology in real workflows.", "Supports sales with technical solutions, demonstrations and integration guidance.", "Designs the technical architecture of a solution.", "Manages project schedules, resources and delivery.", "Customers test whether a system meets their real requirements before accepting it.", "Defines project scope, fees, deliverables, deadlines and responsibilities.", "An informal term for AI-assisted creation and personalization of bulk marketing messages.", "Sends WhatsApp messages in batches to eligible recipients.", "Uses automated voice calls for notifications or customer follow-up.", "Identifies people or organizations that might buy a product.", "Evaluates whether a prospect has a genuine need and fits the offering.", "Scores prospects based on behavior, fit or intent.", "Follows up with prospects over time to build interest and improve conversion.", "Groups customers by traits such as interests or buying behavior.", "Centralizes customer records, sales opportunities and follow-ups.", "Prompts a user to act, such as buying a product or booking a demo.", "Links customers or conversions to the ads or campaigns that contributed to them.", "The share of a defined audience that completes a target action.", "Retrieves relevant sources before generating an answer grounded in them.", "Stores FAQs, product information, policies and other reference material.", "An instruction or input supplied to an AI model.", "Sets the AI's role, behavior and response rules.", "A unit of text processing used to measure model input and output.", "The amount of information a model can consider in one request or session.", "An output that presents incorrect or unsupported information.", "Further trains a model on a targeted dataset.", "Represents text or other data as numbers for comparison or retrieval.", "Stores and retrieves vector representations.", "Extracts text from images, such as photos of receipts.", "Automatically notifies another system when an event occurs.", "Lets an AI system request a tool or application function.", "Transfers an AI conversation to a person.", "Adds human review or decisions to an automated process.", "Connects multiple customer communication channels into a shared experience.", "Defines service commitments such as response times or availability.", "Turns customer requests into tasks that can be assigned and tracked.", "Defines the steps used to complete a process.", "The time between sending a request and receiving a response.", "Uses a trained model to produce a result.", "A standard protocol connecting AI applications to tools and data.", "Provides cloud communication capabilities such as SMS and voice via APIs.", "Delivers software over the internet, typically maintained by the provider.", "Processes multiple kinds of input, such as text, images or audio.", "Helps users answer questions, write or organize information.", "Answers questions or guides users through tasks via a conversation interface.", "Understands spoken requests, responds to callers or performs authorized actions.", "A collection of answers to recurring questions.", "Lets visitors chat with support teams on a website or in an app.", "Recurring revenue measured on an annual basis.", "Recurring revenue measured on a monthly basis.", "Charges according to consumption, such as requests or minutes of calling.", "Measures net benefits relative to investment.", "Helps sales teams build quotes from product options and pricing rules.", "Describes the organization most likely to benefit from the product.", "A conversation to understand a prospect's goals, problems and current process.", "Shows how a product works in a concrete scenario.", "Tracks active sales opportunities across stages.", "Designs and presents an offer around a customer's business problem.", "Describes customer progression from awareness to purchase.", "Compares versions against a defined outcome.", "Improves a site's visibility in organic search.", "A metric used to track progress toward a goal.", "The average cost of acquiring a customer under a specified accounting method.", "An estimate of the value a customer contributes over the relationship.", "A measure of customer satisfaction, often collected through surveys.", "The share of customers or recurring revenue lost over a period.", "Helps customers achieve business goals and keep getting value from a product.", "Advances sales opportunities, coordinates solution discussions and closes deals.", "The ability to understand technical concepts and ask relevant questions.", "The ability to understand how a business operates and what drives its decisions.", "Explains a solution through outcomes the customer cares about.", "A small experiment to validate technical feasibility.", "A product with core features used to test real customer demand.", "A limited rollout used to gather feedback from real operations.", "The point when a prepared and accepted system enters production use.", "Helps customers get set up, trained and ready to use a product.", "A Malaysian enterprise communications provider listed in the original glossary.", "A platform for managing customer conversations from channels including web chat and email.", "A Malaysian government ministry. Its Malay name is Kementerian Pelancongan, Seni dan Budaya.", "An intelligent assistant for care-related tasks. Its scope depends on the project.", "A Tencent frontend technology alliance covering cross-platform development, app releases, and monitoring.", "A set of hardware and peripherals assembled for a purpose such as gaming, cryptocurrency mining, or high-performance computing.", "The reference may be a project or system name. Its meaning is unconfirmed without the original context.", "Builds apps for multiple platforms using shared code or tooling.", "Plans, delivers and tracks application releases and updates.", "Provides a dedicated backend service that shapes data for a specific client.", "Attaches interactive behavior to existing server-rendered HTML in the browser.", "Google’s web experience metrics covering LCP, INP and CLS.", "Measures the time until the largest visible content element renders.", "Measures responsiveness using the delay from a user interaction to the ensuing visual update.", "Measures visual instability caused by unexpected shifts in page content.", "Apple design guidance for layouts, interactions and system components.", "A model family name used by OpenAI.", "An OpenAI API interface for generating model responses.", "A Claude API interface that uses messages as model input.", "An Alibaba Cloud Model Studio interface for calling models including Qwen.", "A Volcengine model service platform that offers Doubao model access through APIs."], "zhModels": [["ChatGPT", "OpenAI", "美国", "ChatGPT 内的主动式助理，可用独立云电脑与已连接的应用推进任务。", "dot 是「点、小圆点」，dots 是复数。", "dot（单数）／dots（复数）", "小而好记，可联想到把分散的线索串起来。"], ["Claude", "Anthropic", "美国", "主动跟进项目与待办。发布时为研究预览，通过候补名单开放。", "duet 指二重奏或二重唱。", "Claude Duet", "人和 AI 像两位搭档，各自发挥所长。"], ["Gemini", "Google", "美国", "Gemini 内的任务模式，可安排定时任务，并用已连接的应用处理工作流程。", "task 是「任务」；spark 作名词可指「火花」。", "Task（原名 Gemini Spark）", "Task 直接提示「办事」；Spark 则容易让人想到灵感和行动的起点。"], ["Meta AI（相关品牌）", "Meta", "美国", "独立个人智能体，可经 Muse 应用或 WhatsApp 交互，用独立虚拟机跟进目标和任务。", "muse 可指灵感之源；Muse 也指希腊神话中的缪斯。", "Muse", "容易被理解成陪用户想点子、推进创意的伙伴。"], ["Grok", "xAI（官网现署 SpaceXSI）", "美国", "常驻 AI 队友，可在连接的工具里持续执行工作，也支持团队协作。", "grok 指深刻理解；bot 是 robot 的简称，常指自动化程序。", "Grok Bot", "直白表达「Grok 的执行助手」，更偏效率工具。"], ["豆包", "字节跳动", "中国", "独立个人助理，可记住偏好、主动提醒并持续跟进任务。发布时为邀请制公测。", "「小豆」字面为小颗豆子。", "小豆｜Xiaodou 为拼音，官方英文品牌未核实", "延续「豆包」的「豆」，也像一个好叫的小名。"], ["千问（App）", "阿里巴巴", "中国", "集成在千问 App 内的云端个人智能体。", "「千问」字面是许多问题；go 可表示「走、出发」。", "千问 Go!｜Qwen Personal Agent 未核实为专名", "Go! 带有出发感，容易联想到从提问走向执行。"], ["微信（宿主产品）", "腾讯", "中国", "微信内的原生 AI 助手；腾讯财报披露已扩大灰度测试，并加强和小程序、微信小店的整合。", "「小」可作昵称前缀；「微」可指细小。", "小微", "与「微信」共享「微」字，容易联想到熟悉的微信入口。"], ["腾讯元宝（已核实；与候选名关系未核实）", "腾讯（媒体报道所指）", "中国", "媒体提到腾讯开发个人智能体；名称、功能和与元宝或小微的关系待官方确认。", "handy 指方便、好用；bot 指自动化程序。", "Handy Bot｜未核实（媒体报道名称）", "容易让人想到随手就能用的帮手。"], ["灵光（LingGuang）", "蚂蚁集团", "中国", "2.0 升级后，可持续执行任务，并连接服务提供主动协助。", "「灵光」可指灵感或突然闪现的好点子；2.0 是版本号。", "灵光 2.0（产品版本名）", "容易联想到灵机一动，并把想法变成行动。"], ["Manus", "Manus", "新加坡", "独立个人智能体应用；智能体可使用各自的电脑和电子邮件。", "cue 指提示、行动信号，也可指上场提示。", "Cue", "容易联想到在合适的时机提醒，或接到指示就行动。"], ["Kimi", "月之暗面", "中国", "云端自动化产品，可让机器人持续在线，并连接飞书或微信等平台。", "claw 指爪或螯；Kimi 为品牌专名。", "Kimi Claw", "「爪」有抓取与执行的动作感，也呼应 OpenClaw 的命名。"], ["AutoGLM", "智谱 AI", "中国", "可用自然语言交代任务，由智能体操作应用完成流程。", "auto 是「自动」；GLM 是模型系列简称。", "AutoGLM", "名称强调自动化，也让用户认出 GLM 技术品牌。"], ["Microsoft Copilot", "微软", "美国", "个人账户预览版可协助完成多步骤任务，跨应用处理工作。", "copilot 指副驾驶；cowork 指共同工作。", "Microsoft Copilot Cowork｜Personal Cowork 未核实为专名", "「副驾驶」和「共事」都强调用户与工具一起完成任务。"], ["Comet", "Perplexity", "美国", "浏览器内的 AI 助手，可理解浏览内容、回答问题并执行网页任务。", "comet 指彗星；assistant 指助手。", "Comet Assistant", "彗星容易联想到速度、探索和未来感。"], ["Apple Intelligence（技术品牌）", "Apple", "美国", "苹果设备个人助手。Siri AI 增强自然对话、屏幕内容理解与个人情境理解。", "Siri 为专名；AI 指人工智能。所引公告未说明 Siri 的命名来历。", "Siri／Siri AI（苹果官方用名）", "名字像称呼一个人，方便在日常设备上用语音呼唤。"], ["Alexa", "Amazon", "美国", "生成式 AI 个人助手，可协助控制智能家居、安排日常事务与连接服务。", "Alexa 是人名形式；「+」字面表示加号。", "Alexa+", "保留熟悉的人名，再用加号传达升级感。"], ["Bixby", "三星电子", "韩国", "Galaxy 设备内置语音助手，可协助控制设备、调整设置并完成日常操作。", "Bixby 为品牌专名；所引官方资料未说明词源。", "Bixby", "简短的专名像设备里可直接唤起的伙伴。"], ["Dola", "字节跳动", "中国（母公司背景）", "面向国际市场的多模态助手，支持聊天、写作、翻译和图像生成。", "Dola 为品牌专名；所引官方资料未说明词源。", "Dola", "两音节、名字感强，可能更适合日常口头称呼。"], ["OpenClaw", "OpenClaw Foundation（开源项目）", "奥地利（项目起源）", "可在自己的设备上运行的开源个人 AI 助手，能接入常用应用。", "open 指开放；claw 指爪或螯。", "OpenClaw", "「开放」呼应开源，「螯」与项目的龙虾形象相呼应。"]], "enModels": [["ChatGPT", "OpenAI", "United States", "A proactive assistant inside ChatGPT that uses a cloud computer and connected apps to advance tasks.", "A dot is a small point or circle. Dots is the plural.", "dot (singular) / dots (plural)", "Short and memorable, suggesting a way to connect scattered clues."], ["Claude", "Anthropic", "United States", "Proactively follows projects and tasks. Introduced as a research preview with a waitlist.", "A duet is music for two performers.", "Claude Duet", "Suggests two partners contributing different strengths."], ["Gemini", "Google", "United States", "A task mode for scheduling work and running workflows with connected apps.", "Task means a piece of work. Spark can mean a flash of fire.", "Task (formerly Gemini Spark)", "Task emphasizes getting things done. Spark evokes the start of an idea or action."], ["Meta AI (related brand)", "Meta", "United States", "A separate personal agent accessible through the Muse app or WhatsApp, using a virtual machine to pursue tasks.", "A muse is a source of inspiration. The Muses are figures in Greek mythology.", "Muse", "Suggests a creative partner for brainstorming and developing ideas."], ["Grok", "xAI (site credits SpaceXSI)", "United States", "An ongoing AI teammate that works in connected tools and supports collaboration.", "Grok means to understand deeply. Bot is short for robot.", "Grok Bot", "Directly frames the product as an execution-oriented helper."], ["Doubao", "ByteDance", "China", "A personal assistant that can remember preferences, send reminders and follow up. Launched as an invitation-only public beta.", "小豆 literally means little bean.", "小豆 (Xiaodou is pinyin; official English branding unverified)", "Shares the bean motif with Doubao and sounds like a familiar nickname."], ["Qwen (app)", "Alibaba", "China", "A cloud-based personal agent built into the Qwen app.", "千问 literally suggests many questions. Go suggests setting off.", "千问 Go! (Qwen Personal Agent is unverified as a product name)", "Go! suggests moving from questions to action."], ["WeChat (host product)", "Tencent", "China", "A native WeChat assistant with expanded testing and closer integration with Mini Programs and WeChat Shops, per Tencent’s report.", "小 can be a nickname prefix. 微 can mean small or subtle.", "小微 (Xiaowei)", "Shares the character 微 with the Chinese name for WeChat."], ["Tencent Yuanbao (candidate-name relationship unverified)", "Tencent (as reported)", "China", "Media mentioned a Tencent personal agent. Its name, features and relationship to Yuanbao or Xiaowei remain unconfirmed.", "Handy means convenient or useful. Bot means an automated program.", "Handy Bot (reported name, unverified)", "Suggests a helper that is always at hand."], ["LingGuang", "Ant Group", "China", "Version 2.0 can pursue ongoing tasks and connect with services to assist proactively.", "灵光 can mean a flash of inspiration. 2.0 is a version number.", "LingGuang 2.0 (product version)", "Evokes a sudden insight followed by action."], ["Manus", "Manus", "Singapore", "A standalone personal-agent app in which agents can use their own computers and email.", "A cue is a prompt or signal to act, including a stage cue.", "Cue", "Suggests a timely prompt or a signal to start acting."], ["Kimi", "Moonshot AI", "China", "A cloud automation product that keeps bots online and connects with services such as Feishu or WeChat.", "A claw is a gripping appendage. Kimi is a brand name.", "Kimi Claw", "Claw suggests grabbing or executing and echoes OpenClaw."], ["AutoGLM", "Zhipu AI", "China", "Accepts natural-language tasks and operates apps to complete workflows.", "Auto means automatic. GLM is the model family name.", "AutoGLM", "Emphasizes automation while retaining the GLM technology brand."], ["Microsoft Copilot", "Microsoft", "United States", "The personal-account preview helps carry out multi-step tasks across apps.", "Copilot means a second pilot. Cowork means to work together.", "Microsoft Copilot Cowork (Personal Cowork is unverified as a product name)", "Both words emphasize working alongside the user."], ["Comet", "Perplexity", "United States", "The browser assistant understands browsing context, answers questions and performs web tasks.", "A comet is a celestial object. An assistant is a helper.", "Comet Assistant", "Suggests speed, exploration and a futuristic feel."], ["Apple Intelligence (technology brand)", "Apple", "United States", "A personal assistant for Apple devices. Siri AI enhances natural conversation, screen awareness and personal context.", "Siri is a proper name. AI stands for artificial intelligence. The cited announcement did not explain the name.", "Siri / Siri AI (official Apple names)", "Sounds like a person’s name, which is easy to call out by voice."], ["Alexa", "Amazon", "United States", "A generative AI assistant for smart home control, everyday tasks and connected services.", "Alexa is a person-style name. The plus symbol literally means addition.", "Alexa+", "Keeps the familiar name and uses a plus sign to signal an upgrade."], ["Bixby", "Samsung Electronics", "South Korea", "A voice assistant built into Galaxy devices for settings, device control and everyday tasks.", "Bixby is a brand name. The cited official material does not explain its origin.", "Bixby", "A short name suggests a companion that can be called up on the device."], ["Dola", "ByteDance", "China (parent company)", "A multimodal assistant for international markets supporting chat, writing, translation and image generation.", "Dola is a brand name. The cited official material does not explain its origin.", "Dola", "A short, two-syllable name may be easy to say in everyday conversation."], ["OpenClaw", "OpenClaw Foundation (open-source project)", "Austria (project origin)", "An open-source personal assistant that can run on a user’s device and connect to common apps.", "Open means accessible. Claw refers to a gripping appendage.", "OpenClaw", "Open reflects open source, while Claw evokes the project’s lobster mascot."]], "sources": ["OpenAI 帮助中心｜Getting started with your dot", "Anthropic｜Introducing Claude Duet", "Google Gemini 帮助｜管理任务和工作流程", "Meta｜Introducing Muse", "xAI｜Introducing Grok Bot 1.0", "北京日报（北京市政府网站转载）｜小豆开启公测", "阿里巴巴｜2026 年 11 月业绩电话会，第 7 页", "腾讯｜2026 年第三季度业绩，第 4 页", "界面新闻 JMedia｜腾讯 AI 的压力来到微信小微", "蚂蚁集团｜Upgrades LingGuang to 2.0", "Manus｜Introducing Manus 2.0", "Kimi 帮助中心｜产品对比", "开发者应用商店资料｜AutoGLM", "Microsoft 支持｜Copilot Cowork（个人账户预览）", "Perplexity｜The New Comet Assistant", "Apple｜Siri AI 正式推出", "Amazon｜Introducing Alexa+", "三星｜Set up and use Bixby", "字节跳动｜产品与服务", "OpenClaw｜基金会公告"], "vendors": [["OpenAI · ChatGPT", "GPT", "OpenAI API · Responses API", "https://developers.openai.com/api/reference/responses/overview"], ["Anthropic · Claude", "Claude · Opus / Sonnet / Haiku", "Claude API · Messages API", "https://platform.claude.com/docs/en/api/overview"], ["Google · Gemini", "Gemini", "Gemini API", "https://ai.google.dev/gemini-api/docs"], ["xAI · Grok", "Grok", "Grok API", "https://docs.x.ai/developers/pricing"], ["字节跳动 · 豆包|ByteDance · Doubao", "豆包大模型|Doubao models", "火山方舟|Volcengine Ark", "https://docs.volcengine.com/docs/ark/volcengine-ark-model-filing-disclosure?lang=en"], ["阿里巴巴 · 千问|Alibaba · Qwen", "通义千问（Qwen）|Qwen", "Alibaba Cloud Model Studio · DashScope API", "https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-dashscope"], ["月之暗面 · Kimi|Moonshot AI · Kimi", "Kimi", "Kimi API", "https://www.kimi.ai/resources/model-api"], ["智谱 · AutoGLM|Zhipu AI · AutoGLM", "GLM", "智谱 AI 开放平台|BigModel", "https://docs.bigmodel.cn/cn/guide/platform/intelligent-agent"], ["腾讯 · 混元|Tencent · Hunyuan", "混元|Hunyuan", "混元生 3D API|Hunyuan 3D API", "https://cloud.tencent.com/document/product/1804/126189"], ["DeepSeek", "DeepSeek", "DeepSeek API", "https://api-docs.deepseek.com/api/deepseek-api/"]]};
 const categories=['AI 模型与生成','模型与知识库','系统开发与集成','通信与语音','智能客服与运营','商业模式与定价','企业销售','营销与自动化','数据与指标','岗位与工作能力','项目实施与交付','品牌、机构与待确认'];
-const uncertain=new Set(['ICA','TDS','RIG','MOTAC S-call']);
-const terms=rows.map(([category,name,full,zh,description,example=''])=>({category,name,full,zh,description,example,id:name,uncertain:uncertain.has(name)}));
+const categoryEn=['AI Models & Generation','Models & Knowledge Bases','Development & Integration','Communications & Voice','Customer Service & Operations','Business Models & Pricing','Enterprise Sales','Marketing & Automation','Data & Metrics','Roles & Skills','Implementation & Delivery','Brands & Unconfirmed Terms'];
+const focusTerms=new Set(['Router','ACK','ICA','TDS','VoIP','SDK','RTC','FDE','RIG','MACROKIOSK','MOTAC S-call','AI Blasting','Chatwoot']);
+let lang='zh', focused=false;
+try{lang=localStorage.getItem('ai-lexicon-language')==='en'?'en':'zh'}catch{}
+const tr=(zh,en)=>lang==='en'?en:zh;
+const labels=()=>lang==='en'?categoryEn:categories;
+const uncertain=new Set(['MOTAC S-call']);
+const terms=rows.map(([category,name,full,zh,description,example=''],index)=>({category,name:name==='RIG'?'rig':name,full,zh,description,example,en:content.en[index],id:name,uncertain:uncertain.has(name)}));
 const byId=new Map(terms.map(term=>[term.id,term]));
 const $=id=>document.getElementById(id);
 const key='ai-lexicon-v1';
@@ -833,32 +940,73 @@ const paths={
 function icon(name){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>'}
 function esc(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function normalize(text){return text.normalize('NFKC').toLowerCase().replace(/[‐‑–—]/g,'-').trim()}
-const searchIndex=new Map(terms.map(t=>[t.id,normalize([t.name,t.full,t.zh,t.description,t.example,categories[t.category]].join(' '))]));
-const views=[['dictionary','词典','book'],['saved','收藏','save'],['study','记忆卡','cards']];
+const searchIndex=new Map(terms.map(t=>[t.id,normalize([t.name,t.full,t.zh,t.description,t.example,t.en,categories[t.category],categoryEn[t.category]].join(' '))]));
+const views=[['dictionary','词典','Dictionary','book'],['saved','收藏','Saved','save'],['study','记忆卡','Flashcards','cards'],['models','模型对照','AI Comparison','cards'],['exam','考试','Exam','check']];
 let view='dictionary',category=-1,deck=[],position=0,revealed=false;
 $('logo').innerHTML=icon('book');
 $('searchIcon').innerHTML=icon('search');
-$('subtitle').textContent=categories.length+' 个分类 · '+terms.length+' 个行业词条';
-$('nav').innerHTML=views.map(([id,label,image])=>'<button data-view="'+id+'">'+icon(image)+' '+label+'</button>').join('');
-$('mobileCategory').innerHTML=['全部分类',...categories].map((name,i)=>'<option value="'+(i-1)+'">'+name+'</option>').join('');
-$('studyCategory').innerHTML=$('mobileCategory').innerHTML;
+function updateLanguage(){
+  document.documentElement.lang=tr('zh-Hans','en');
+  const strings={
+    title:['AI 行业随身词典','AI Industry Dictionary'],
+    progressLabel:['学习进度','Learning progress'],
+    categoryLabel:['词汇分类','Categories'],
+    searchLabel:['搜索词汇','Search terms'],
+    clear:['清除','Clear'],
+    unlearnedLabel:['只看未掌握','Unlearned only'],
+    requested:['快速查看指定的 13 个术语','Show the 13 requested terms'],
+    studyTitle:['记忆卡','Flashcards'],
+    deckLabel:['复习范围','Review scope'],
+    shuffle:['打乱顺序','Shuffle'],
+    modelTitle:['个人 AI 助理名称对照','Personal AI Assistant Comparison'],
+    examTitle:['术语考试','Terminology Exam'],
+    modelIntro:['来自附件的 20 条产品与助理名称记录，原表核对日期为 2026-12-03。品牌联想为原表分析，未核实的名称保留原标注。','20 product and assistant entries from the supplied workbook, dated 3 December 2026. Brand associations are the workbook’s interpretation. Unverified names retain their labels.'],
+    storageNotice:['浏览器禁止本地保存。本次学习记录将在关闭页面后清除。','Local storage is unavailable. Your progress will clear when you close the page.']
+  };
+  for(const [id,copy] of Object.entries(strings))$(id).textContent=tr(...copy);
+  document.title='AI Lexicon · '+$('title').textContent;
+  $('subtitle').textContent=tr(categories.length+' 个分类 · '+terms.length+' 个行业词条',categories.length+' categories · '+terms.length+' terms');
+  for(const button of $('language').children){
+    button.setAttribute('aria-pressed',button.dataset.language===lang);
+  }
+  $('query').placeholder=tr('搜索英文、缩写或中文，例如 RAG','Search in English or Chinese, e.g. RAG');
+  $('nav').setAttribute('aria-label',tr('页面','Pages'));
+  for(const id of ['categories','mobileCategory','studyCategory'])$(id).setAttribute('aria-label',tr('词汇分类','Term category'));
+  $('nav').innerHTML=views.map(([id,zh,en,image])=>'<button data-view="'+id+'">'+icon(image)+' '+tr(zh,en)+'</button>').join('');
+  $('mobileCategory').innerHTML=[tr('全部分类','All categories'),...labels()].map((name,i)=>'<option value="'+(i-1)+'">'+name+'</option>').join('');
+  $('studyCategory').innerHTML=$('mobileCategory').innerHTML;
+  const modes=[tr('全部已确认词汇','All confirmed terms'),tr('未掌握','Unlearned'),tr('已收藏','Saved')];
+  Array.from($('deckMode').options).forEach((option,index)=>option.textContent=modes[index]);
+}
+function renderModels(){
+  const headers=tr(['AI 官方名称','所属公司','国家','主要特点','原本的含义','个人 AI 助理名称','潜在品牌联想','来源'],['AI product','Company','Country','Key features','Literal meaning','Personal AI assistant','Possible brand associations','Source']);
+  const rows=tr(content.zhModels,content.enModels);
+  const source=i=>esc(content.sources[i]);
+  const table='<div class="model-scroll" tabindex="0" role="region" aria-label="'+esc($('modelTitle').textContent)+'"><table class="model-table"><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map((row,i)=>'<tr>'+row.map((cell,j)=>j===0?'<th scope="row">'+esc(cell)+'</th>':'<td>'+esc(cell)+'</td>').join('')+'<td>'+source(i)+'</td></tr>').join('')+'</tbody></table></div>';
+  const mobile='<div class="model-mobile">'+rows.map((row,i)=>'<details class="model-detail"><summary>'+esc(row[0]+' · '+row[5])+'</summary><dl>'+row.map((cell,j)=>'<dt>'+esc(headers[j])+'</dt><dd>'+esc(cell)+'</dd>').join('')+'</dl>'+source(i)+'</details>').join('')+'</div>';
+  const localize=value=>{const [zh,en=zh]=value.split('|');return tr(zh,en)};
+  const services='<h2 class="vendor-title">'+tr('官方模型与 API 服务','Official Models and API Services')+'</h2><div class="vendor-grid">'+
+    content.vendors.map(([company,model,service,url])=>'<article class="card"><h3>'+esc(localize(company))+'</h3><dl><dt>'+tr('官方模型／简称','Official model / abbreviation')+'</dt><dd>'+esc(localize(model))+'</dd><dt>'+tr('官方服务端／API','Official service / API')+'</dt><dd>'+esc(localize(service))+'</dd></dl><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+tr('官方文档','Official documentation')+'</a></article>').join('')+'</div>';
+  $('modelGrid').innerHTML=table+mobile+services;
+}
 function learnButton(t){
   const learned=records.learned.has(t.id);
-  return '<button class="learn" data-learn="'+esc(t.id)+'" aria-pressed="'+learned+'">'+icon(learned?'check':'circle')+(learned?'已掌握':'标为已掌握')+'</button>';
+  return '<button class="learn" data-learn="'+esc(t.id)+'" aria-pressed="'+learned+'">'+icon(learned?'check':'circle')+(learned?tr('已掌握','Learned'):tr('标为已掌握','Mark as learned'))+'</button>';
 }
 function answer(t){return (t.full?'<p class="exp" lang="en">'+esc(t.full)+'</p>':'')+
-  '<p class="translation">'+esc(t.zh)+'</p><p class="definition">'+esc(t.description)+'</p>'+
-  (t.example?'<p class="examples">'+esc(t.example)+'</p>':'')}
-function tag(t){return '<span class="tag'+(t.uncertain?' pending':'')+'">'+(t.uncertain?'待确认':categories[t.category])+'</span>'}
+  '<p class="translation">'+esc(t.zh)+'</p><p class="definition">'+esc(tr(t.description,t.en))+'</p>'+
+  (t.example?'<p class="examples">'+esc(t.name==='MACROKIOSK'?tr(t.example,'Also searched as Marcokiosk'):t.example)+'</p>':'')}
+function tag(t){return '<span class="tag'+(t.uncertain?' pending':'')+'">'+(t.uncertain?tr('待确认','Unconfirmed'):labels()[t.category])+'</span>'}
 function card(t){
   const saved=records.saved.has(t.id);
-  return '<article class="card"><div class="row">'+tag(t)+'<button class="save" data-save="'+esc(t.id)+'" aria-label="收藏 '+esc(t.name)+'" aria-pressed="'+saved+'">'+icon('save')+'</button></div>'+
+  return '<article class="card"><div class="row">'+tag(t)+'<button class="save" data-save="'+esc(t.id)+'" aria-label="'+tr('收藏 ','Bookmark ')+esc(t.name)+'" aria-pressed="'+saved+'">'+icon('save')+'</button></div>'+
     '<h3 lang="en">'+esc(t.name)+'</h3>'+answer(t)+
     (t.uncertain?'':'<div class="foot">'+learnButton(t)+'</div>')+'</article>';
 }
 function visibleTerms(){
   const query=normalize($('query').value).split(/\s+/).filter(Boolean);
-  return terms.filter(t=>(view!=='saved'||records.saved.has(t.id))&&(category<0||t.category===category)&&
+  return terms.filter(t=>(!focused||view!=='dictionary'||focusTerms.has(t.id))&&(view!=='saved'||records.saved.has(t.id))&&(category<0||t.category===category)&&
     (!$('unlearned').checked||(!t.uncertain&&!records.learned.has(t.id)))&&query.every(word=>searchIndex.get(t.id).includes(word)));
 }
 function render(){
@@ -867,20 +1015,27 @@ function render(){
   $('progress').value=records.learned.size;
   $('progressText').textContent=records.learned.size+' / '+total;
   Array.from($('nav').children).forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
-  $('browse').hidden=view==='study';
+  $('browse').hidden=!['dictionary','saved'].includes(view);
+  $('models').hidden=view!=='models';
+  $('exam').hidden=view!=='exam';
+  document.querySelector('.layout').classList.toggle('models-active',['models','exam'].includes(view));
+  if(view==='exam'){renderExam();return}
+  if(view==='models'){renderModels();return}
+  $('requested').hidden=view!=='dictionary';
+  $('requested').setAttribute('aria-pressed',focused);
   $('study').hidden=view!=='study';
   if(view==='study'){renderStudy();return}
-  $('categories').innerHTML=['全部分类',...categories].map((label,index)=>{
+  $('categories').innerHTML=[tr('全部分类','All categories'),...labels()].map((label,index)=>{
     const id=index-1;
-    const count=terms.filter(t=>(id===-1||t.category===id)&&(view!=='saved'||records.saved.has(t.id))).length;
+    const count=terms.filter(t=>(!focused||view!=='dictionary'||focusTerms.has(t.id))&&(id===-1||t.category===id)&&(view!=='saved'||records.saved.has(t.id))).length;
     return '<button data-category="'+id+'" aria-pressed="'+(id===category)+'">'+label+'<small>'+count+'</small></button>';
   }).join('');
   $('mobileCategory').value=category;
   $('clear').hidden=!$('query').value;
   const visible=visibleTerms();
-  $('resultCount').textContent='找到 '+visible.length+' 个词条';
+  $('resultCount').textContent=tr('找到 '+visible.length+' 个词条',visible.length+' terms found');
   $('cards').innerHTML=visible.length?visible.map(card).join(''):
-    '<div class="empty">'+(view==='saved'&&records.saved.size===0?'收藏词条后，就能在这里查看。':'没有符合条件的词条。试试其他关键词或筛选条件。')+'</div>';
+    '<div class="empty">'+(view==='saved'&&records.saved.size===0?tr('收藏词条后，就能在这里查看。','Bookmarked terms appear here.'):tr('没有符合条件的词条。试试其他关键词或筛选条件。','No matching terms. Try a different search or filter.'))+'</div>';
 }
 function startDeck(shuffle=false){
   const mode=$('deckMode').value;
@@ -893,13 +1048,13 @@ function renderStudy(){
   $('studyCategory').value=category;
   const t=deck[position];
   $('shuffle').disabled=deck.length<2;
-  const scope=category<0?'所有分类':categories[category];
+  const scope=category<0?tr('所有分类','All categories'):labels()[category];
   $('studyContent').innerHTML='<p class="exp">'+scope+(t?' · '+(position+1)+' / '+deck.length:'')+'</p>'+
     (t?'<div class="study-card" aria-live="polite">'+tag(t)+'<h3 lang="en">'+esc(t.name)+'</h3>'+
-      (revealed?answer(t):'')+'</div><div class="row"><button class="secondary" data-step="-1" '+(position===0?'disabled':'')+'>上一张</button>'+
-      '<button class="primary" id="flip">'+(revealed?'隐藏释义':'显示释义')+'</button>'+
-      '<button class="secondary" data-step="1" '+(position===deck.length-1?'disabled':'')+'>下一张</button></div>'+
-      (revealed?'<div class="foot">'+learnButton(t)+'</div>':''):'<div class="empty">当前范围没有可复习的词条。</div>');
+      (revealed?answer(t):'')+'</div><div class="row"><button class="secondary" data-step="-1" '+(position===0?'disabled':'')+'>'+tr('上一张','Previous')+'</button>'+
+      '<button class="primary" id="flip">'+(revealed?tr('隐藏释义','Hide answer'):tr('显示释义','Show answer'))+'</button>'+
+      '<button class="secondary" data-step="1" '+(position===deck.length-1?'disabled':'')+'>'+tr('下一张','Next')+'</button></div>'+
+      (revealed?'<div class="foot">'+learnButton(t)+'</div>':''):'<div class="empty">'+tr('当前范围没有可复习的词条。','There are no flashcards in this selection.')+'</div>');
 }
 function setCategory(value){category=+value;if(view==='study')startDeck();else render()}
 $('mobileCategory').addEventListener('change',e=>setCategory(e.target.value));
@@ -911,6 +1066,18 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('button');
   if(!button)return;
   const {view:next,category:filter,save,learn,step}=button.dataset;
+  if(button.dataset.language){
+    if(lang===button.dataset.language)return;
+    lang=button.dataset.language;
+    try{localStorage.setItem('ai-lexicon-language',lang)}catch{}
+    updateLanguage();render();return;
+  }
+  if(button.id==='requested'){
+    focused=!focused;
+    if(focused){category=-1;$('query').value='';$('unlearned').checked=false}
+    render();return;
+  }
+  if(button.dataset.exam){handleExam(button.dataset.exam);return}
   if(next){view=next;if(next==='study')startDeck();else render();return}
   if(filter!==undefined){setCategory(filter);$('categories').querySelector('[aria-pressed=true]')?.focus();return}
   if(save||learn){
@@ -926,6 +1093,115 @@ document.addEventListener('click',e=>{
   if(button.id==='flip'){revealed=!revealed;renderStudy();$('flip').focus()}
   if(step){position+=Number(step);revealed=false;renderStudy();$('flip').focus()}
 });
+const questionGroups=[
+  [
+    ['API','规定应用如何发出请求、交换数据和调用功能的接口。','The contract an application uses to send requests, exchange data and invoke functionality.'],
+    ['SDK','提供库、工具和示例，帮助开发者在指定平台实现集成。','A package of libraries, tools and examples that helps developers implement an integration.'],
+    ['Webhook','在预先约定的事件发生时，向订阅方指定的地址主动发送通知。','An event-triggered notification sent to a subscriber’s configured address.'],
+    ['BFF','在前端和共享后端之间，提供针对某类客户端的数据和接口。','A service between a frontend and shared backends that adapts data and interfaces to a specific client.']
+  ],
+  [
+    ['ACK','接收方发出信号，确认请求或消息已抵达。','A receiver’s signal confirming that a request or message has arrived.'],
+    ['Router','根据规则、意图或负载把请求分派到相应目的地。','A component that sends requests to destinations based on rules, intent or load.'],
+    ['Workflow','定义任务步骤、顺序和条件分支，协调处理过程。','A definition of steps, their order and conditional branches that coordinates a process.'],
+    ['Function Calling','模型生成结构化的工具名称和参数，由宿主程序决定是否执行。','An interface in which a model produces a structured tool name and arguments for the host to execute.']
+  ],
+  [
+    ['RAG','在生成回答时先检索相关资料，再把找到的内容加入模型输入。','Retrieves relevant material and adds it to the model input when generating an answer.'],
+    ['Fine-tuning','使用特定样本继续训练模型，从而调整模型参数。','Continues training on selected examples to adjust model parameters.'],
+    ['Embedding','把文本等内容转为可比较的数字向量。','Encodes content such as text into a numeric vector for comparison.'],
+    ['Vector Database','存储数字向量，并支持按相似度查询。','Stores numeric vectors and supports similarity search.']
+  ],
+  [
+    ['VoIP','通过 IP 网络传送语音，用于实现网络电话。','Carries voice over IP networks to enable internet telephony.'],
+    ['RTC','支持低延迟的即时音频、视频或数据交互的一类通信技术。','A class of communication technologies for low-latency audio, video or data exchange.'],
+    ['WebRTC','让浏览器或应用通过标准接口建立实时媒体和数据连接。','Standard browser and application interfaces for establishing real-time media and data connections.'],
+    ['SIP','用于发起、修改和结束通信会话的信令协议。','A signaling protocol for initiating, modifying and terminating communication sessions.']
+  ],
+  [
+    ['LCP','计时到视口内最大一块可见内容呈现。','Times when the largest visible content element in the viewport renders.'],
+    ['INP','根据用户交互到后续画面更新的延迟评估页面响应。','Evaluates page responsiveness using the delay between interactions and ensuing visual updates.'],
+    ['CLS','汇总页面中意外布局偏移所造成的视觉不稳定。','Summarizes visual instability from unexpected layout shifts.'],
+    ['Latency','衡量特定请求发出到收到响应所需的时间。','Measures elapsed time from issuing a specified request to receiving a response.']
+  ],
+  [
+    ['POC','围绕关键技术假设做有限实验，判断方案能否实现。','Runs a narrow experiment on key technical assumptions to assess feasibility.'],
+    ['MVP','用可使用的核心功能版本检验真实用户需求。','Uses a usable version with core functionality to test actual user demand.'],
+    ['Pilot','在受控的业务范围内试运行方案，观察实际运行和用户反馈。','Operates a solution in a limited real business setting to observe results and collect feedback.'],
+    ['UAT','让用户按业务验收标准验证交付的系统。','Has users validate a delivered system against business acceptance criteria.']
+  ],
+  [
+    ['FDE','与客户一线团队一起部署和适配技术，将其接入实际业务流程。','Works directly with customer teams to deploy and adapt technology in real workflows.'],
+    ['SE','为售前流程提供技术验证、产品演示和集成咨询。','Provides technical validation, demos and integration advice during presales.'],
+    ['SA','制定系统架构和关键组件边界，指导解决方案设计。','Defines system architecture and component boundaries to guide solution design.'],
+    ['CSM','推动客户采用产品，并帮助其持续实现约定的业务成果。','Helps customers adopt a product and achieve ongoing business outcomes.']
+  ],
+  [
+    ['Messages API','Claude 平台上以消息为输入、用于直接调用 Claude 模型的接口。','The Claude platform interface that accepts messages as input for direct model calls.'],
+    ['Responses API','OpenAI 平台上通过响应对象生成模型输出的接口。','The OpenAI platform interface that generates model output through response objects.'],
+    ['DashScope API','阿里云 Model Studio 中可用于访问通义千问等模型的接口。','The Alibaba Cloud Model Studio interface for access to models including Qwen.'],
+    ['Volcengine Ark','火山引擎提供的一套模型服务平台，包括豆包大模型的调用入口。','A Volcengine model service platform that includes access to Doubao models.']
+  ],
+  [
+    ['Hydration','在服务器已生成的 HTML 上附加客户端交互行为。','Attaches client-side interactivity to HTML already generated by the server.'],
+    ['Cross-platform Development','使用共享代码或工具，把应用交付到不同操作系统或终端。','Uses shared code or tooling to deliver an app on different operating systems or clients.'],
+    ['Release Management','规划版本如何打包、发布、升级并跟踪交付状态。','Plans how versions are packaged, rolled out, updated and tracked.'],
+    ['HIG','针对 Apple 平台的界面布局、组件和交互方式提供设计指引。','Provides design guidance for layouts, components and interaction on Apple platforms.']
+  ]
+];
+function shuffled(items){
+  const copy=[...items];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+const questionBank=questionGroups.flatMap(group=>group.map(([term])=>({term,group})));
+let exam=null;
+const letters=['A','B','C','D'];
+function renderExam(){
+  if(!exam||exam.index===exam.questions.length){
+    const intro=exam?tr('得分 '+exam.score+' / '+exam.questions.length,'Score '+exam.score+' / '+exam.questions.length):
+      tr('每题只有一个正确答案。题目和选项顺序每次随机。','Each question has one correct answer. Questions and answer positions change each session.');
+    $('examContent').innerHTML='<p role="status">'+intro+'</p><div class="exam-actions"><button class="primary" data-exam="short">'+tr('10 题','10 questions')+'</button><button class="secondary" data-exam="all">'+tr('全部 '+questionBank.length+' 题','All '+questionBank.length+' questions')+'</button></div>';
+    return;
+  }
+  const q=exam.questions[exam.index];
+  const answered=exam.selected!==null;
+  const answerButtons=q.options.map(([id,zh,en],i)=>{
+    const status=answered?(id===q.term?' is-correct':id===exam.selected?' is-wrong':''):'';
+    return '<button class="exam-option'+status+'" data-exam="option-'+i+'" '+(answered?'disabled':'')+'><b>'+letters[i]+'</b><span>'+esc(tr(zh,en))+'</span></button>';
+  }).join('');
+  const correctIndex=q.options.findIndex(([id])=>id===q.term);
+  const correct=exam.selected===q.term;
+  const message=correct?tr('回答正确。','Correct.'):tr('正确答案是 '+letters[correctIndex]+'。','The correct answer is '+letters[correctIndex]+'.');
+  $('examContent').innerHTML='<p class="exp">'+tr('第 '+(exam.index+1)+' / '+exam.questions.length+' 题','Question '+(exam.index+1)+' / '+exam.questions.length)+'</p>'+
+    '<h3 tabindex="-1" id="questionTerm" lang="en">'+esc(q.term)+'</h3><p>'+tr('选择最准确的定义。','Choose the most precise definition.')+'</p><div class="exam-list">'+answerButtons+'</div>'+
+    (answered?'<p class="exam-feedback" role="status">'+message+'</p><button class="primary" data-exam="next">'+
+      (exam.index+1===exam.questions.length?tr('查看成绩','View score'):tr('下一题','Next question'))+'</button>':'');
+}
+function handleExam(action){
+  let focus;
+  if(action==='short'||action==='all'){
+    const round=shuffled(questionBank).slice(0,action==='short'?10:questionBank.length);
+    exam={questions:round.map(({term,group})=>({term,options:shuffled(group)})),index:0,selected:null,score:0};
+    focus='#questionTerm';
+  }else if(action==='next'&&exam?.selected!==null){
+    exam.index++;
+    exam.selected=null;
+    focus=exam.index===exam.questions.length?'[data-exam="short"]':'#questionTerm';
+  }else if(action.startsWith('option-')&&exam?.selected===null){
+    const question=exam.questions[exam.index];
+    exam.selected=question.options[Number(action.slice(7))][0];
+    if(exam.selected===question.term)exam.score++;
+    focus='[data-exam="next"]';
+  }else return;
+  renderExam();
+  document.querySelector(focus)?.focus();
+}
+
+updateLanguage();
 render();
 </script>
 </html>
