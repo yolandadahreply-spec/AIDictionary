@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AI Control Room"><meta name="theme-color" content="#4c1d95">
 <title>AI Control Room</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/700.css">
 <style>
@@ -114,6 +115,12 @@ details{background:#f3eaff;border-radius:10px;padding:6px 10px;margin:6px 0}summ
 .langs2 .lg{color:#5b21b6;font-size:14px}
 .langs2 .lg.on{background:#7c3aed;color:#fff}
 /* touch */
+/* full-screen button: phones/tablets only */
+.fsbtn{right:104px;display:none;font-size:30px}
+.coarse .fsbtn{display:block}
+.coarse #hud{padding-right:172px}
+html,body{overscroll-behavior:none}
+.card{overscroll-behavior:contain;touch-action:pan-y}
 /* phone controls: real-size, fixed to the screen (outside the scaled game stage) */
 #touch{position:fixed;inset:0;pointer-events:none;display:none;z-index:19}
 .coarse #touch.on{display:block}
@@ -165,6 +172,7 @@ html,body{touch-action:manipulation}
   </div>
 </div>
 <button class="gear" id="setBtn" title="Settings" aria-label="Settings">⚙️</button>
+<button class="gear fsbtn" id="fsBtn" title="Full screen" aria-label="Full screen">⛶</button>
 <div id="ov" class="overlay" style="display:none"></div>
 </div>
 </div>
@@ -210,7 +218,7 @@ const TX = {
     h3:'When the screen turns green, bring a blank 📄 contract from the stack to collect the result.', h4:'Serve the contract to the matching client — <b>+RM 10,000</b>! Wrong? A card explains why.',
     h5:'Too slow and the computer overheats. Wrong item in your hands? Throw it in the 🗑️ bin.',
     lvE:'2 orders at once · pick the terms that belong', lvM:'2 orders · put 3 steps in the right order', lvH:'Real scenarios · 4–5 terms each',
-    nm_computer:'Computer', emptyList:'Empty', startc:'Start processing', startfirst:'Press Action with empty hands to start the computer',  nm_printer:'Contract Printer', nm_desk:'Desk', nm_trash:'Trash Bin', nm_client:'Client', help:'Instructions', paused:'Settings', resume:'Resume', quit:'Back to home', home:'Home', best:'Best', contracts:'Contracts', music:'Background music', sfx:'Sound effects', on:'On', off:'Off', language:'Language', choose:'Choose a level',
+    nm_computer:'Computer', emptyList:'Empty', startc:'Start processing', startfirst:'Press Action with empty hands to start the computer',  nm_printer:'Contract Printer', nm_desk:'Desk', nm_trash:'Trash Bin', nm_client:'Client', help:'Instructions', fsIos:'On iPhone, full screen works from the Home Screen: tap Share ⬆️ → “Add to Home Screen”, then open the game from there.', fsName:'Full screen',  paused:'Settings', resume:'Resume', quit:'Back to home', home:'Home', best:'Best', contracts:'Contracts', music:'Background music', sfx:'Sound effects', on:'On', off:'Off', language:'Language', choose:'Choose a level',
     end:[['🥲','Still doing it by hand?','No deals this round… looks like everything is still done manually. Let AI take over the boring parts and try again!'],['😅','Hardly earned…','Only one deal — your wallet is feeling a little shy. Let AI help you work faster next round!'],['🙂','Not bad!','Half the deals closed. A bit more AI practice and the money will start rolling in~'],['😎','Nice money!','So close to a full house! One more deal and you could buy bubble tea for the whole office.'],['🤑','You are RICH!','Every deal closed! AI did the heavy lifting — you just counted the money.']] },
   zh: { easy:'简单', medium:'中等', hard:'困难', pick:n=>`选 ${n} 个`, seq:n=>`按顺序放 ${n} 步`, comb:(n,r)=>`合成 ${n} 个 → ${r}`,
     next:'下一位客户…', take:'拿取', back:'放回', put:'放下', addc:'放进电脑', collect:'用合约装起来', clear:'清理电脑', undo:'取回最后一个',
@@ -226,7 +234,7 @@ const TX = {
     h3:'屏幕变绿后，从合约堆拿一张空白合约 📄 去把结果装起来。', h4:'把合约交给对应的客户——<b>+RM 10,000</b>！做错了会有卡片解释原因。',
     h5:'太慢的话电脑会过热。拿错东西？丢进 🗑️ 垃圾桶。',
     lvE:'同时 2 张订单 · 选出属于这一类的词', lvM:'2 张订单 · 把 3 个步骤排好顺序', lvH:'真实情境 · 每题 4–5 个词',
-    nm_computer:'电脑', emptyList:'空的', startc:'开始处理', startfirst:'空手按动作键启动电脑',  nm_printer:'合约打印机', nm_desk:'桌子', nm_trash:'垃圾桶', nm_client:'客户', help:'游戏说明', paused:'设置', resume:'继续游戏', quit:'返回主页', home:'主页', best:'最佳', contracts:'合约', music:'背景音乐', sfx:'音效', on:'开', off:'关', language:'语言', choose:'选择难度',
+    nm_computer:'电脑', emptyList:'空的', startc:'开始处理', startfirst:'空手按动作键启动电脑',  nm_printer:'合约打印机', nm_desk:'桌子', nm_trash:'垃圾桶', nm_client:'客户', help:'游戏说明', fsIos:'iPhone 不能直接全屏：请点分享 ⬆️ →「添加到主屏幕」，再从主屏幕打开游戏，就会是全屏。', fsName:'全屏',  paused:'设置', resume:'继续游戏', quit:'返回主页', home:'主页', best:'最佳', contracts:'合约', music:'背景音乐', sfx:'音效', on:'开', off:'关', language:'语言', choose:'选择难度',
     end:[['🥲','还在用手做吗？','这一轮一单都没有……看来还在手动慢慢做。让 AI 帮你处理繁琐的部分，再试一次吧！'],['😅','只赚到一点点……','只成交一单，钱包有点害羞。下一轮让 AI 帮你加快效率吧！'],['🙂','还不错哦！','成交了一半，多练一下 AI 词汇，钱就会慢慢滚进来～'],['😎','赚不少哦！','差一点就全拿了！再成交一单，就可以请全办公室喝珍奶啦。'],['🤑','你发财啦！','全部成交！AI 帮你做苦工，你只要负责数钱～']] },
   ms: { easy:'Mudah', medium:'Sederhana', hard:'Sukar', pick:n=>`Pilih ${n}`, seq:n=>`${n} langkah, ikut urutan`, comb:(n,r)=>`Gabung ${n} → ${r}`,
     next:'Pelanggan seterusnya…', take:'Ambil', back:'Letak balik', put:'Letak', addc:'Masukkan ke komputer', collect:'Ambil dengan kontrak', clear:'Kosongkan komputer', undo:'Ambil balik yang terakhir',
@@ -242,7 +250,7 @@ const TX = {
     h3:'Bila skrin jadi hijau, bawa kontrak kosong 📄 dari timbunan untuk ambil hasilnya.', h4:'Serahkan kontrak kepada pelanggan yang betul — <b>+RM 10,000</b>! Salah? Kad akan terangkan kenapa.',
     h5:'Terlalu lambat, komputer akan panas lampau. Pegang barang salah? Buang dalam tong 🗑️.',
     lvE:'2 pesanan serentak · pilih istilah yang sesuai', lvM:'2 pesanan · susun 3 langkah ikut urutan', lvH:'Situasi sebenar · 4–5 istilah setiap satu',
-    nm_computer:'Komputer', emptyList:'Kosong', startc:'Mula proses', startfirst:'Tekan Tindakan dengan tangan kosong untuk mulakan komputer',  nm_printer:'Pencetak Kontrak', nm_desk:'Meja', nm_trash:'Tong Sampah', nm_client:'Pelanggan', help:'Arahan', paused:'Tetapan', resume:'Sambung main', quit:'Balik ke laman utama', home:'Laman utama', best:'Terbaik', contracts:'Kontrak', music:'Muzik latar', sfx:'Kesan bunyi', on:'Hidup', off:'Tutup', language:'Bahasa', choose:'Pilih tahap',
+    nm_computer:'Komputer', emptyList:'Kosong', startc:'Mula proses', startfirst:'Tekan Tindakan dengan tangan kosong untuk mulakan komputer',  nm_printer:'Pencetak Kontrak', nm_desk:'Meja', nm_trash:'Tong Sampah', nm_client:'Pelanggan', help:'Arahan', fsIos:'Di iPhone, skrin penuh hanya dari Skrin Utama: tekan Kongsi ⬆️ → “Tambah ke Skrin Utama”, kemudian buka permainan dari situ.', fsName:'Skrin penuh',  paused:'Tetapan', resume:'Sambung main', quit:'Balik ke laman utama', home:'Laman utama', best:'Terbaik', contracts:'Kontrak', music:'Muzik latar', sfx:'Kesan bunyi', on:'Hidup', off:'Tutup', language:'Bahasa', choose:'Pilih tahap',
     end:[['🥲','Masih buat secara manual?','Tiada deal pusingan ni… nampaknya semua masih dibuat dengan tangan. Biar AI uruskan kerja leceh, cuba lagi!'],['😅','Dapat sikit je…','Satu deal sahaja — dompet masih malu-malu. Biar AI bantu anda kerja lebih laju pusingan depan!'],['🙂','Boleh tahan!','Separuh deal berjaya. Belajar sikit lagi istilah AI, duit akan mula masuk~'],['😎','Banyak duit!','Hampir semua! Satu deal lagi, boleh belanja bubble tea satu ofis.'],['🤑','Anda dah KAYA!','Semua deal berjaya! AI buat kerja berat — anda cuma kira duit.']] }
 };
 const t = (k, ...a) => { const v = TX[lang][k]; return typeof v === 'function' ? v(...a) : v; };
@@ -369,7 +377,17 @@ function pickOrders(lv) {
   const chosen = shuffle(pool).slice(0, LEVELS[lv].n); store.set('seen_' + lv, seen.concat(chosen.map(o => o.id))); return chosen;
 }
 function resetComp(c) { c.terms = []; c.state = 'idle'; c.t = 0; c.result = null; c.nb = 17; }
+// full screen (phones): hide the browser bars and lock to landscape where the browser allows it
+function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement) || matchMedia('(display-mode: standalone)').matches || navigator.standalone; }
+function goFull(fromButton) {
+  if (isFull()) return;
+  const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (req) { try { const p = req.call(el, { navigationUI: 'hide' }); const lock = () => { try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} };
+      if (p && p.then) p.then(lock).catch(() => { if (fromButton) toast(t('fsIos'), '', 6000); }); else lock(); } catch (e) { if (fromButton) toast(t('fsIos'), '', 6000); } }
+  else if (fromButton) { if (G) toast(t('fsIos'), '', 6000); else overlay(`<h2>⛶ ${t('fsName')}</h2><p>${t('fsIos')}</p><div class="row"><button class="btn" id="fsOk">OK</button></div>`), $('#fsOk').onclick = closeOv; }
+}
 function startLevel(lv) {
+  if (coarse) goFull(false);
   hideMenu();
   levelName = lv; const L = LEVELS[lv];
   stations.forEach(s => { if ('item' in s) s.item = null; if (s.type === 'crate') s.term = null; if (s.type === 'computer') resetComp(s); });
@@ -611,7 +629,7 @@ function initMenu() {
 }
 function applyStatic() {
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
-  syncMusicBtn(); document.title = t('title'); $('#logoTxt').textContent = t('title'); $('#homeBtnL').title = t('home'); $('#setBtn').title = t('paused');
+  syncMusicBtn(); document.title = t('title'); $('#logoTxt').textContent = t('title'); $('#homeBtnL').title = t('home'); $('#setBtn').title = t('paused'); $('#fsBtn').title = t('fsName');
   [['hbEasy', t('easy')], ['hbMed', t('medium')], ['hbHard', t('hard')], ['hbHelp', t('help')]].forEach(([id, l]) => $('#' + id).setAttribute('aria-label', l));
   $('#rot').textContent = { en:'📱↻ Turn your phone sideways to play', zh:'📱↻ 请把手机横过来玩', ms:'📱↻ Pusingkan telefon ke sisi untuk bermain' }[lang];
 }
@@ -958,6 +976,11 @@ addEventListener('touchstart', () => { if (!coarse) { coarse = true; document.bo
 $('#homeBtnL').onclick = () => { if (G) showMenu(); };
 $('#setBtn').onclick = () => showPause();
 applyStatic(); initMenu();
+$('#fsBtn').onclick = () => { if (isFull()) { const ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex && (document.fullscreenElement || document.webkitFullscreenElement)) ex.call(document); } else goFull(true); };
+// stop the page from sliding or zooming while playing on a phone (scrolling inside pop-up cards still works)
+document.addEventListener('touchmove', e => { if (!e.target.closest('.card')) e.preventDefault(); }, { passive: false });
+['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
 addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 200));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { Music.stop(); if (running && !paused) showPause(); } else if (!G) Music.start(); });
 ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { try { ac(); } catch (e) {} if (!G || (running && !paused)) Music.start(); }, { capture: true, passive: true }));
